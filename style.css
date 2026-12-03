@@ -3,7 +3,7 @@
   color-scheme: light;
   --bg: #fcc7cb;
   --bg-alt: #ffbcc4;
-  --card: #fff4f5;
+  --card: rgb(255 255 255 / .3);
   --text: #001e30;
   --muted: #3d5566;
   --accent: #8fd4ff;
@@ -93,7 +93,7 @@ p { color: var(--muted); }
 .note { font-size: .85rem; font-style: italic; }
 
 .team { list-style: none; padding: 0; }
-.team li { display: flex; flex-direction: column; align-items: center; text-align: center; background: rgb(255 255 255 / .3); }
+.team li { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .team span { color: var(--muted); }
 .team details { margin-top: .75rem; width: 100%; }
 .team summary { cursor: pointer; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
