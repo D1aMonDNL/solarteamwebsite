@@ -1,6 +1,6 @@
 # solarteamwebsite
 
-Statische informatieve website voor het Solarteam Hydrovolt (zonneboot met hydrofoils) (`index.html` + `style.css`, geen build-stap).
+Statische website van Solarteam Hydrovolt (zonneboot met hydrofoils). Pagina's: `index.html` (welkom), `verhaal.html`, `team.html`, `contact.html`; opmaak in `style.css`, geen build-stap. Kop en menu staan in elke pagina: pas ze in alle vier aan.
 
 Lokaal bekijken: open `index.html` in je browser.
 
