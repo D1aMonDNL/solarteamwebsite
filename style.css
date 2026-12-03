@@ -91,6 +91,10 @@ p { color: var(--muted); }
 .specs dt { color: var(--muted); font-size: .9rem; }
 .specs dd { margin: 0; font-size: 1.2rem; font-weight: 600; }
 .note { font-size: .85rem; font-style: italic; }
+.goal {
+  margin: 1.5rem 0; padding: 1.25rem 1.5rem; font-size: 1.25rem; font-weight: 600; color: var(--text);
+  background: var(--card); border-left: 4px solid var(--red); border-radius: .75rem;
+}
 .formula {
   margin: 1.5rem 0; padding: 1.25rem; text-align: center;
   font-size: clamp(1.2rem, 4vw, 1.6rem); color: var(--text);
