@@ -12,6 +12,16 @@
   --border: #f4a9b2;
 }
 
+/* Kopjes: Berlin Sans FB Demi als die op het apparaat staat (Windows/Office).
+   Het font zelf mag zonder weblicentie niet meegeleverd worden, dus anders het gratis Fredoka (OFL). */
+@font-face {
+  font-family: "Fredoka";
+  src: url("fonts/fredoka-600.woff2") format("woff2");
+  font-weight: 600 700;
+  font-display: swap;
+}
+h1, h2, h3 { font-family: "Berlin Sans FB Demi", "Fredoka", system-ui, sans-serif; font-weight: 700; }
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
