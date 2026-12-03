@@ -1,22 +1,15 @@
 :root {
-  /* kleuren uit het logo */
-  --bg: #ffffff;
-  --bg-alt: #fdeef0;
+  /* pastelpalet uit de banner */
+  color-scheme: light;
+  --bg: #fcc7cb;
+  --bg-alt: #ffbcc4;
+  --card: #fff4f5;
   --text: #001e30;
   --muted: #3d5566;
-  --accent: #00a2ff;
+  --accent: #8fd4ff;
   --accent-text: #001e30;
-  --red: #ff0008;
-  --border: #f3d3d6;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1a24;
-    --bg-alt: #142634;
-    --text: #e8f1f7;
-    --muted: #9db2c2;
-    --border: #264252;
-  }
+  --red: #ff6f78;
+  --border: #f4a9b2;
 }
 
 * { box-sizing: border-box; }
@@ -42,7 +35,13 @@ body {
 .nav nav a:hover { color: var(--accent); }
 .logo { font-weight: 700; display: flex; align-items: center; gap: .5rem; }
 .logo img { border-radius: 18%; }
-.banner { display: block; width: 100%; max-width: 56rem; height: auto; margin: 0 auto 2.5rem; border-radius: 1rem; }
+.banner {
+  display: block; width: 100%; max-width: 56rem; height: auto; margin: 0 auto 2.5rem;
+  /* randen laten vervagen zodat de banner in de achtergrond overloopt */
+  --fade: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in;
+  mask-image: var(--fade); mask-composite: intersect;
+}
 h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .5rem; background: var(--red); }
 #contact h2::after { margin-inline: auto; }
 
@@ -76,7 +75,7 @@ p { color: var(--muted); }
   padding: 1.25rem;
   border: 1px solid var(--border);
   border-radius: .75rem;
-  background: var(--bg);
+  background: var(--card);
 }
 .card h3 { margin-top: 0; }
 
