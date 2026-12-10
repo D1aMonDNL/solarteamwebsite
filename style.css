@@ -47,7 +47,7 @@ body {
 .nav nav a:hover { border-color: var(--accent); }
 .nav nav a[aria-current="page"] { border-color: var(--red); }
 h2::after { content: ""; display: block; width: 3rem; height: 4px; margin-top: .5rem; background: var(--red); }
-.hero h2::after, .center h2::after { margin-inline: auto; }
+.hero h2::after { margin-inline: auto; }
 
 section { max-width: 64rem; margin: 0 auto; padding: 4rem 1rem; }
 section:nth-of-type(even) { background: var(--bg-alt); max-width: none; }
@@ -56,7 +56,7 @@ h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.15; margin: 0 0 1rem; }
 h2 { font-size: 1.8rem; margin-top: 0; }
 p { color: var(--muted); }
 
-.hero, .center { text-align: center; }
+.hero { text-align: center; }
 .hero { padding: 3rem 1rem 4rem; }
 .hero p { font-size: 1.2rem; max-width: 40rem; margin: 0 auto 2rem; }
 
@@ -90,16 +90,12 @@ p { color: var(--muted); }
 .specs { margin: 2rem 0 0; }
 .specs dt { color: var(--muted); font-size: .9rem; }
 .specs dd { margin: 0; font-size: 1.2rem; font-weight: 600; }
-.note { font-size: .85rem; font-style: italic; }
-.goal {
-  margin: 1.5rem 0; padding: 1.25rem 1.5rem; font-size: 1.25rem; font-weight: 600; color: var(--text);
-  background: var(--card); border-left: 4px solid var(--red); border-radius: .75rem;
-}
-.formula {
-  margin: 1.5rem 0; padding: 1.25rem; text-align: center;
-  font-size: clamp(1.2rem, 4vw, 1.6rem); color: var(--text);
+.goal, .formula {
+  margin: 1.5rem 0; padding: 1.25rem 1.5rem; color: var(--text);
   background: var(--card); border: 1px solid var(--border); border-radius: .75rem;
 }
+.goal { font-size: 1.25rem; font-weight: 600; }
+.formula { text-align: center; font-size: clamp(1.2rem, 4vw, 1.6rem); }
 var { font-family: Georgia, "Times New Roman", serif; }
 section > h3 { margin-top: 2.5rem; }
 .legend dt { font-size: 1.5rem; color: var(--text); }
@@ -118,13 +114,13 @@ section > h3 { margin-top: 2.5rem; }
 }
 
 .sponsors { grid-template-columns: repeat(auto-fit, minmax(12rem, 18rem)); }
-.center .sponsors { justify-content: center; }
 .sponsors > span { display: grid; place-items: center; text-align: center; color: var(--muted); border-style: dashed; }
 .sponsor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; color: var(--text); text-decoration: none; }
 .sponsor img { display: block; width: 100%; max-width: 14rem; height: auto; padding: .75rem; background: #fff; border-radius: .5rem; }
 .sponsor:hover { border-color: var(--red); }
 
-.buttons { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+.buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.hero .buttons { justify-content: center; }
 
 footer { text-align: center; padding: 2rem 1rem; border-top: 1px solid var(--border); }
 footer p { margin: 0; font-size: .9rem; }
