@@ -101,16 +101,23 @@ section > h3 { margin-top: 2.5rem; }
 .legend dt { font-size: 1.5rem; color: var(--text); }
 .legend dd { font-size: 1rem; font-weight: 400; color: var(--muted); }
 
-/* een uitgeklapt teamlid krijgt een eigen rij over de hele breedte; dense laat de anderen erboven aansluiten */
-.team { list-style: none; padding: 0; grid-auto-flow: dense; }
-.team li:has(details[open]) { grid-column: 1 / -1; }
-.team { grid-template-columns: 1fr; }
+/* "Lees meer" opent het teamlid via #naam: foto links, naam + tekst rechts, de rest verborgen */
+.team { list-style: none; padding: 0; grid-template-columns: 1fr; }
 @media (min-width: 48rem) { .team { grid-template-columns: repeat(3, 1fr); } }
-.team li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.team li { display: flex; flex-direction: column; align-items: center; text-align: center; scroll-margin-top: 5rem; }
 .team span { color: var(--muted); }
-.team details { margin-top: .75rem; width: 100%; }
-.team summary { cursor: pointer; font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
-.team details p { text-align: left; max-width: 46rem; margin: 1rem auto 0; font-size: 1.05rem; line-height: 1.7; }
+.team .more, .team .back { margin-top: .75rem; font-weight: 600; color: var(--text); text-decoration-color: var(--red); text-underline-offset: 4px; }
+.team .bio { display: none; }
+.team:has(li:target) li:not(:target) { display: none; }
+.team li:target { grid-column: 1 / -1; text-align: left; align-items: start; }
+.team li:target .more { display: none; }
+.team li:target .bio { display: block; }
+.team li:target strong { font-size: 1.6rem; }
+.team .bio p { margin: 1rem 0 1.25rem; font-size: 1.05rem; line-height: 1.7; }
+@media (min-width: 48rem) {
+  .team li:target { display: grid; grid-template-columns: 14rem 1fr; column-gap: 2rem; align-content: start; }
+  .team li:target .photo { grid-row: 1 / span 3; width: 14rem; height: 14rem; }
+}
 .team .photo {
   width: 8rem; height: 8rem; margin-bottom: .75rem; border-radius: 50%;
   display: grid; place-items: center; object-fit: cover;
