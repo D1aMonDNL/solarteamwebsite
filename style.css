@@ -101,11 +101,10 @@ p a { color: var(--text); text-decoration-color: var(--red); text-underline-offs
 .specs { margin: 2rem 0 0; }
 .specs dt { color: var(--muted); font-size: .9rem; }
 .specs dd { margin: 0; font-size: 1.2rem; font-weight: 600; }
-.goal, .formula {
+.formula {
   margin: 1.5rem 0; padding: 1.25rem 1.5rem; color: var(--text);
   background: var(--card); border: 1px solid var(--border); border-radius: .75rem;
 }
-.goal { font-size: 1.25rem; font-weight: 600; }
 .formula { text-align: center; font-size: clamp(1.2rem, 4vw, 1.6rem); }
 var { font-family: Georgia, "Times New Roman", serif; }
 section > h3 { margin-top: 2.5rem; }
