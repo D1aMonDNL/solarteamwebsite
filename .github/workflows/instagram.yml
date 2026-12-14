@@ -1,0 +1,33 @@
+name: Instagram-updates
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"   # elke 6 uur
+  workflow_dispatch:         # ook met de hand te starten via Actions
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Posts ophalen
+        run: python3 scripts/fetch_instagram.py
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      - name: Wijzigingen opslaan
+        id: commit
+        run: |
+          git add updates
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Instagram-updates bijwerken"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      # pushes met GITHUB_TOKEN starten niet altijd een nieuwe Pages-build; vraag die daarom expliciet aan
+      - name: Site opnieuw publiceren
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/pages/builds"

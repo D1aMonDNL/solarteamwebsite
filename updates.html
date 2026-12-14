@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updates – Solarteam Hydrovolt</title>
+  <meta name="description" content="Wij zijn een scholierenteam dat hydrofoils ontwikkelt voor de V6-zonneboot van de Young Solar Challenge.">
+  <meta property="og:title" content="Updates – Solarteam Hydrovolt">
+  <meta property="og:description" content="Wij zijn een scholierenteam dat hydrofoils ontwikkelt voor de V6-zonneboot van de Young Solar Challenge.">
+  <meta property="og:image" content="https://solarteamhydrovolt.nl/banner.jpg">
+  <meta property="og:url" content="https://solarteamhydrovolt.nl/updates.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Solarteam Hydrovolt">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Banner van Solarteam Hydrovolt: een rood-blauwe zonneboot">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css?v=34">
+</head>
+<body>
+  <a class="banner-band" href="index.html"><img src="banner-header.png" alt="Solarteam Hydrovolt" width="244" height="180"></a>
+  <header class="nav">
+    <nav aria-label="Hoofdmenu">
+      <a href="index.html">Welkom</a>
+      <a href="verhaal.html">Ons verhaal</a>
+      <a href="boot.html">De boot</a>
+      <a href="team.html">Het team</a>
+      <a href="updates.html" aria-current="page">Updates</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Updates</h1>
+      <p>Het laatste nieuws over ons project, van Instagram en van onze inzamelactie.</p>
+    </section>
+
+    <section>
+      <h2>Inzamelactie</h2>
+      <div id="gfm" hidden>
+        <p id="gfm-tekst"></p>
+        <div class="progress" role="progressbar" aria-labelledby="gfm-tekst"><span id="gfm-balk"></span></div>
+        <ul class="points" id="gfm-mijlpalen"></ul>
+      </div>
+      <div class="buttons">
+        <a class="button" href="https://www.gofundme.com/f/solarteam-hydrovolt" rel="noopener">Steun ons via GoFundMe</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Van Instagram</h2>
+      <ul class="ig-grid" id="ig"></ul>
+      <p id="ig-leeg">Volg onze voortgang op <a href="https://www.instagram.com/solarteamhydrovolt/" rel="noopener">@solarteamhydrovolt</a>.</p>
+    </section>
+  </main>
+
+  <script>
+    // Gegevens komen uit updates/*.json: instagram.json vult de workflow automatisch, gofundme.json werk je met de hand bij.
+    const datum = d => new Date(d + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
+    const euro = n => n.toLocaleString('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+    const laad = f => fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
+
+    laad('updates/gofundme.json').then(g => {
+      if (!g || !(g.doel > 0) || !(g.opgehaald >= 0)) return;
+      const pct = Math.min(100, Math.round(100 * g.opgehaald / g.doel));
+      document.getElementById('gfm-tekst').textContent =
+        euro(g.opgehaald) + ' van ' + euro(g.doel) + ' opgehaald (' + pct + '%)' + (g.bijgewerkt ? ', bijgewerkt op ' + datum(g.bijgewerkt) : '') + '.';
+      const balk = document.getElementById('gfm-balk');
+      balk.style.width = pct + '%';
+      balk.parentElement.setAttribute('aria-valuenow', pct);
+      const lijst = document.getElementById('gfm-mijlpalen');
+      for (const m of [25, 50, 75, 100]) {
+        if (pct < m) break;
+        const li = document.createElement('li');
+        li.innerHTML = '<strong></strong>';
+        li.firstChild.textContent = m === 100 ? 'Doel bereikt' : m + '% van ons doel bereikt';
+        lijst.prepend(li);
+      }
+      document.getElementById('gfm').hidden = false;
+    });
+
+    laad('updates/instagram.json').then(posts => {
+      if (!Array.isArray(posts) || !posts.length) return;
+      const lijst = document.getElementById('ig');
+      for (const p of posts) {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = p.link; a.rel = 'noopener';
+        const img = document.createElement('img');
+        img.src = p.image; img.alt = p.caption ? p.caption.slice(0, 120) : 'Instagram-post'; img.loading = 'lazy';
+        const tijd = document.createElement('time');
+        tijd.dateTime = p.date; tijd.textContent = datum(p.date);
+        const tekst = document.createElement('p');
+        tekst.textContent = p.caption.length > 140 ? p.caption.slice(0, 140).trimEnd() + '…' : p.caption;
+        a.append(img, tijd, tekst);
+        li.append(a);
+        lijst.append(li);
+      }
+      document.getElementById('ig-leeg').textContent = '';
+      document.getElementById('ig-leeg').append('Meer op ', Object.assign(document.createElement('a'), { href: 'https://www.instagram.com/solarteamhydrovolt/', rel: 'noopener', textContent: '@solarteamhydrovolt' }), '.');
+    });
+  </script>
+
+  <footer>
+    <p>© 2026 Solarteam Hydrovolt · <a href="mailto:info@solarteamhydrovolt.nl">info@solarteamhydrovolt.nl</a> · <a href="https://www.instagram.com/solarteamhydrovolt/" rel="noopener">@solarteamhydrovolt</a> · <a href="https://www.gofundme.com/f/solarteam-hydrovolt" rel="noopener">GoFundMe</a></p>
+  </footer>
+</body>
+</html>

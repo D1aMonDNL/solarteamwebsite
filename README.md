@@ -1,6 +1,6 @@
 # solarteamwebsite
 
-Statische website van Solarteam Hydrovolt (zonneboot met hydrofoils). Pagina's: `index.html` (welkom), `verhaal.html`, `boot.html`, `team.html`, `contact.html`; opmaak in `style.css`, geen build-stap. Kop en menu staan in elke pagina: pas ze in alle vijf aan. Na een wijziging in `style.css`: verhoog `?v=` in de vijf pagina's, anders tonen browsers de oude opmaak uit hun cache.
+Statische website van Solarteam Hydrovolt (zonneboot met hydrofoils). Pagina's: `index.html` (welkom), `verhaal.html`, `boot.html`, `team.html`, `updates.html`, `contact.html`; opmaak in `style.css`, geen build-stap. Kop en menu staan in elke pagina: pas ze in alle zes aan. Na een wijziging in `style.css`: verhoog `?v=` in de zes pagina's, anders tonen browsers de oude opmaak uit hun cache.
 
 Lokaal bekijken: open `index.html` in je browser.
 
@@ -29,3 +29,12 @@ Toegepast:
 - Niets scrollt zijwaarts op telefoons; geen dunne, kleine tekst.
 
 Gebruiken zodra het van toepassing is: OKLCH voor paletten en verlopen, `dvh`/`svh` i.p.v. `vh`, maskers aan de randen van carrousels, gelijke lijndikte voor iconen en tekst, `mix-blend-mode: multiply` voor productfoto's op wit, schaduwen getint in de achtergrondkleur, urgentie ook in woorden (niet alleen rood), animaties ≥ 24 fps, doorgestreepte nullen in codes, hangende aanhalingstekens.
+
+## Updates-pagina (`updates.html`)
+
+De pagina leest twee bestanden in `updates/`:
+
+- `instagram.json`: wordt automatisch gevuld door de workflow `.github/workflows/instagram.yml` (elke 6 uur, of met de hand via **Actions → Instagram-updates → Run workflow**). Die haalt de laatste 12 posts op via de Instagram API en zet de afbeeldingen in `updates/ig/`, zodat de site geen scripts of cookies van Instagram laadt. Nodig: een Instagram-account van het type Zakelijk of Creator en een long-lived access token als repository-secret `IG_TOKEN` (**Settings → Secrets and variables → Actions**). Zonder token doet de workflow niets.
+- `gofundme.json`: `doel` en `opgehaald` in hele euro's, `bijgewerkt` als datum (`2026-12-14`). Bij 25, 50, 75 en 100% verschijnt automatisch een mijlpaal. GoFundMe heeft geen openbare API, dus dit bedrag werk je met de hand bij (in GitHub op het potloodje klikken is genoeg).
+
+Test van het Instagram-script: `python3 scripts/test_fetch_instagram.py` (vanuit de map `scripts`).

@@ -104,6 +104,13 @@ p a { color: var(--text); text-decoration-color: var(--red); text-underline-offs
 .points li { margin: .4rem 0; }
 .points li::marker { color: var(--red); }
 .points strong { color: var(--text); }
+.progress { height: .9rem; margin: 1rem 0; border-radius: 999px; background: var(--card); border: 1px solid var(--border); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accent); }
+.ig-grid { list-style: none; padding: 0; margin: 1.5rem 0; display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.ig-grid a { color: inherit; text-decoration: none; }
+.ig-grid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: .75rem; }
+.ig-grid time { display: block; margin-top: .5rem; font-size: .85rem; color: var(--muted); }
+.ig-grid p { margin: .25rem 0 0; font-size: .95rem; }
 .formula {
   margin: 1.5rem 0; padding: 1.25rem 1.5rem; color: var(--text);
   background: var(--card); border: 1px solid var(--border); border-radius: .75rem;
