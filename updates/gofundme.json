@@ -1,6 +1,7 @@
 {
  "doel": 1800,
  "stand": [
+  {"datum": "2026-12-07", "opgehaald": 400},
   {"datum": "2026-12-15", "opgehaald": 417}
  ]
 }
