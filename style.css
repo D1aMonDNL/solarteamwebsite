@@ -91,7 +91,7 @@ p a { color: var(--text); text-decoration-color: var(--red); text-underline-offs
 .card.link:hover { border-color: var(--red); }
 
 .timeline { list-style: none; padding: 0; margin: 2rem 0; border-left: 3px solid var(--border); }
-.timeline li { position: relative; padding: 0 0 1.5rem 1.75rem; }
+.timeline li { position: relative; padding: 0 0 1rem 1.75rem; }
 /* stip: open = gepland, donker = klaar, rood = nu, blauw = doel; de status staat er ook in woorden bij */
 .timeline li::before { content: ""; position: absolute; left: -.6rem; top: .35rem; width: .9rem; height: .9rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--text); }
 .timeline li.done::before { background: var(--text); }
