@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Banner van Solarteam Hydrovolt: een rood-blauwe zonneboot">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=34">
+  <link rel="stylesheet" href="style.css?v=36">
 </head>
 <body>
   <a class="banner-band" href="index.html"><img src="banner-header.png" alt="Solarteam Hydrovolt" width="244" height="180"></a>
@@ -35,55 +35,17 @@
   <main>
     <section class="hero">
       <h1>Updates</h1>
-      <p>Het laatste nieuws over ons project, van Instagram en van onze inzamelactie.</p>
+      <p>Het laatste nieuws over ons project, van nieuw naar oud.</p>
     </section>
 
     <section>
-      <h2>Inzamelactie</h2>
-      <div id="gfm" hidden>
-        <p class="gfm-tekst" id="gfm-tekst"></p>
-        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="gfm-tekst"><span></span></div>
-        <ul class="points" id="gfm-mijlpalen"></ul>
-      </div>
-      <div class="buttons">
-        <a class="button" href="https://www.gofundme.com/f/solarteam-hydrovolt" rel="noopener">Steun ons via GoFundMe</a>
-      </div>
-    </section>
-
-    <section>
-      <h2>Van Instagram</h2>
-      <ul class="ig-grid" id="ig"></ul>
-      <p id="ig-leeg">Volg onze voortgang op <a href="https://www.instagram.com/solarteamhydrovolt/" rel="noopener">@solarteamhydrovolt</a>.</p>
+      <h2>Laatste nieuws</h2>
+      <ol class="feed" id="feed"></ol>
+      <p id="feed-leeg">Nog geen updates. Volg onze voortgang op <a href="https://www.instagram.com/solarteamhydrovolt/" rel="noopener">@solarteamhydrovolt</a>.</p>
     </section>
   </main>
 
-  <script>
-    // Instagram-posts uit updates/instagram.json (automatisch gevuld door de workflow); GoFundMe staat in gofundme.js.
-    const datum = d => new Date(d + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-    const laad = f => fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-
-    laad('updates/instagram.json').then(posts => {
-      if (!Array.isArray(posts) || !posts.length) return;
-      const lijst = document.getElementById('ig');
-      for (const p of posts) {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = p.link; a.rel = 'noopener';
-        const img = document.createElement('img');
-        img.src = p.image; img.alt = p.caption ? p.caption.slice(0, 120) : 'Instagram-post'; img.loading = 'lazy';
-        const tijd = document.createElement('time');
-        tijd.dateTime = p.date; tijd.textContent = datum(p.date);
-        const tekst = document.createElement('p');
-        tekst.textContent = p.caption.length > 140 ? p.caption.slice(0, 140).trimEnd() + '…' : p.caption;
-        a.append(img, tijd, tekst);
-        li.append(a);
-        lijst.append(li);
-      }
-      document.getElementById('ig-leeg').textContent = '';
-      document.getElementById('ig-leeg').append('Meer op ', Object.assign(document.createElement('a'), { href: 'https://www.instagram.com/solarteamhydrovolt/', rel: 'noopener', textContent: '@solarteamhydrovolt' }), '.');
-    });
-  </script>
-  <script src="gofundme.js" defer></script>
+  <script src="updates.js" defer></script>
 
   <footer>
     <p>© 2026 Solarteam Hydrovolt · <a href="mailto:info@solarteamhydrovolt.nl">info@solarteamhydrovolt.nl</a> · <a href="https://www.instagram.com/solarteamhydrovolt/" rel="noopener">@solarteamhydrovolt</a> · <a href="https://www.gofundme.com/f/solarteam-hydrovolt" rel="noopener">GoFundMe</a></p>

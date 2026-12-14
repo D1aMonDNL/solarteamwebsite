@@ -32,9 +32,9 @@ Gebruiken zodra het van toepassing is: OKLCH voor paletten en verlopen, `dvh`/`s
 
 ## Updates-pagina (`updates.html`)
 
-De pagina leest twee bestanden in `updates/`:
+Eén feed, van nieuw naar oud (`updates.js`), gevuld uit twee bestanden in `updates/`:
 
-- `instagram.json`: wordt automatisch gevuld door de workflow `.github/workflows/instagram.yml` (elke 6 uur, of met de hand via **Actions → Instagram-updates → Run workflow**). Die haalt de laatste 12 posts op via de Instagram API en zet de afbeeldingen in `updates/ig/`, zodat de site geen scripts of cookies van Instagram laadt. Nodig: een Instagram-account van het type Zakelijk of Creator en een long-lived access token als repository-secret `IG_TOKEN` (**Settings → Secrets and variables → Actions**). Zonder token doet de workflow niets.
-- `gofundme.json`: `doel` en `opgehaald` in hele euro's, `bijgewerkt` als datum (`2026-12-14`). Bij 25, 50, 75 en 100% verschijnt automatisch een mijlpaal. GoFundMe heeft geen openbare API, dus dit bedrag werk je met de hand bij (in GitHub op het potloodje klikken is genoeg).
+- `instagram.json`: wordt automatisch gevuld door de workflow `.github/workflows/instagram.yml` (elke 6 uur, of met de hand via **Actions → Instagram-updates → Run workflow**). Die haalt de laatste 12 posts op via de Instagram API en zet de afbeeldingen in `updates/ig/`, zodat de site geen scripts of cookies van Instagram laadt. Nodig: een Instagram-account van het type Zakelijk of Maker en een long-lived access token als repository-secret `IG_TOKEN` (**Settings → Secrets and variables → Actions**). Zonder token doet de workflow niets.
+- `gofundme.json`: `doel` in hele euro's en een lijst `stand` met per update de datum en het opgehaalde bedrag, bijvoorbeeld `{"datum": "2026-12-20", "opgehaald": 520}`. Voeg bij elke nieuwe stand een regel toe (oude regels laten staan). Elke keer dat er een nieuwe honderd of 25/50/75/100% van het doel bij komt, verschijnt er een bericht in de feed. De contactpagina toont de laatste stand als voortgangsbalk (`gofundme.js`). GoFundMe heeft geen openbare API, dus dit vul je met de hand in.
 
-Test van het Instagram-script: `python3 scripts/test_fetch_instagram.py` (vanuit de map `scripts`).
+Tests: `python3 scripts/test_fetch_instagram.py` (vanuit `scripts/`) en `node scripts/test_updates.js`.

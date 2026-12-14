@@ -1,5 +1,6 @@
 {
  "doel": 1800,
- "opgehaald": 417,
- "bijgewerkt": null
+ "stand": [
+  {"datum": "2026-12-15", "opgehaald": 417}
+ ]
 }
