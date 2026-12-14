@@ -92,11 +92,10 @@ p a { color: var(--text); text-decoration-color: var(--red); text-underline-offs
 
 .timeline { list-style: none; padding: 0; margin: 2rem 0; border-left: 3px solid var(--border); }
 .timeline li { position: relative; padding: 0 0 1rem 1.75rem; }
-/* stip: open = gepland, donker = klaar, rood = nu, blauw = doel */
+/* stip: open = gepland, donker = klaar, rood = nu */
 .timeline li::before { content: ""; position: absolute; left: -.6rem; top: .35rem; width: .9rem; height: .9rem; border-radius: 50%; background: var(--bg); border: 2px solid var(--text); }
 .timeline li.done::before { background: var(--text); }
 .timeline li.now::before { background: var(--red); box-shadow: 0 0 0 4px rgb(255 111 120 / .3); }
-.timeline li.goal-step::before { background: var(--accent); }
 .timeline h3 { margin: 0; }
 .timeline p { margin: .25rem 0 0; }
 .specs { margin: 2rem 0 0; }
