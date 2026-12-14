@@ -13,7 +13,7 @@ Nog in te vullen: sponsorlogo's en eventueel teamnamen en foto's van de boot.
 - Elke pagina: banner, menu, `section.hero` (gecentreerde titel + korte tekst), daarna gewone `section`s, footer.
 - Alleen de hero is gecentreerd; alle andere secties staan links uitgelijnd.
 - Knoppen altijd in een `div.buttons`; één `button` (blauw) als hoofdactie, de rest `button secondary`.
-- Inhoud in blokken via `.cards` / `.card`; formules via `.formula`.
+- Opsommingen als lijst (`ul.points` / `ol.points`, **kopje**: uitleg) in plaats van losse kaders; kaarten (`.cards`) alleen waar nodig. Formules via `.formula`.
 
 ## Ontwerpregels (uit "10 Niche Design Hacks" en "17 Design Polish Tips", Charles Liu)
 

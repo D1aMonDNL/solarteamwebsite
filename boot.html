@@ -17,7 +17,7 @@
   <meta property="og:image:alt" content="Banner van Solarteam Hydrovolt: een rood-blauwe zonneboot">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
   <a class="banner-band" href="index.html"><img src="banner-header.png" alt="Solarteam Hydrovolt" width="244" height="180"></a>
@@ -40,11 +40,11 @@
     <section>
       <h2>Hoe werkt een hydrofoil?</h2>
       <p>Een hydrofoil is een draagvleugel onder de boot. Hij werkt net als de vleugel van een vliegtuig, maar dan in het water.</p>
-      <div class="cards">
-        <div class="card"><h3>1. Snelheid maken</h3><p>De boot vaart eerst gewoon, met de romp in het water.</p></div>
-        <div class="card"><h3>2. Opwaartse kracht</h3><p>Zodra de boot snel genoeg gaat, zorgen de draagvleugels voor genoeg lift om de romp op te tillen.</p></div>
-        <div class="card"><h3>3. Vliegen</h3><p>De romp komt los van het water. Alleen de vleugels blijven onder water, waardoor de weerstand veel kleiner wordt.</p></div>
-      </div>
+      <ol class="points">
+        <li><strong>Snelheid maken</strong>: de boot vaart eerst gewoon, met de romp in het water.</li>
+        <li><strong>Opwaartse kracht</strong>: zodra de boot snel genoeg gaat, zorgen de draagvleugels voor genoeg lift om de romp op te tillen.</li>
+        <li><strong>Vliegen</strong>: de romp komt los van het water. Alleen de vleugels blijven onder water, waardoor de weerstand veel kleiner wordt.</li>
+      </ol>
       <p>Minder weerstand betekent dat de boot met dezelfde zonne-energie sneller en verder kan varen. Dat is precies wat je wilt als de zon je enige energiebron is.</p>
     </section>
 
@@ -52,23 +52,23 @@
       <h2>De natuurkunde achter de lift</h2>
       <p>Hoeveel kracht een draagvleugel omhoog levert, bereken je met de liftformule:</p>
       <p class="formula"><var>F</var><sub>lift</sub> = ½ · <var>ρ</var> · <var>S</var> · <var>v</var><sup>2</sup> · <var>C</var><sub>L</sub></p>
-      <dl class="specs legend">
-        <div><dt><var>F</var><sub>lift</sub></dt><dd>De liftkracht omhoog, in newton (N)</dd></div>
-        <div><dt><var>ρ</var> (rho)</dt><dd>De dichtheid van water: ongeveer 1000 kg/m³</dd></div>
-        <div><dt><var>S</var></dt><dd>Het oppervlak van de vleugel, in m²</dd></div>
-        <div><dt><var>v</var></dt><dd>De snelheid van de boot door het water, in m/s</dd></div>
-        <div><dt><var>C</var><sub>L</sub></dt><dd>De liftcoëfficiënt: hoe goed de vleugel lift maakt</dd></div>
-      </dl>
+      <ul class="points">
+        <li><strong><var>F</var><sub>lift</sub></strong>: de liftkracht omhoog, in newton (N)</li>
+        <li><strong><var>ρ</var> (rho)</strong>: de dichtheid van water, ongeveer 1000 kg/m³</li>
+        <li><strong><var>S</var></strong>: het oppervlak van de vleugel, in m²</li>
+        <li><strong><var>v</var></strong>: de snelheid van de boot door het water, in m/s</li>
+        <li><strong><var>C</var><sub>L</sub></strong>: de liftcoëfficiënt, die aangeeft hoe goed de vleugel lift maakt</li>
+      </ul>
 
       <h3>Waarom snelheid zo belangrijk is</h3>
       <p>De snelheid staat in het kwadraat in de formule. Twee keer zo snel varen geeft dus vier keer zoveel lift. Daarom ligt de boot bij lage snelheid nog gewoon in het water. Pas als de liftkracht groter wordt dan het gewicht van de boot (<var>F</var><sub>lift</sub> &gt; <var>m</var> · <var>g</var>), komt de romp los van het water.</p>
       <p>Water is ongeveer 800 keer zo dicht als lucht. Daardoor kan een draagvleugel onder water veel kleiner zijn dan de vleugel van een vliegtuig en toch genoeg lift geven.</p>
 
       <h3>Wat bepaalt de liftcoëfficiënt?</h3>
-      <div class="cards">
-        <div class="card"><h3>Het vleugelprofiel</h3><p>De vorm van de doorsnede van de vleugel. Een bolle bovenkant en een vlakkere onderkant zorgen ervoor dat het water boven de vleugel sneller stroomt dan eronder. Daardoor is de druk boven lager dan onder, en dat drukverschil duwt de vleugel omhoog.</p></div>
-        <div class="card"><h3>De invalshoek</h3><p>De hoek waaronder de vleugel het water in snijdt, ook wel <em>angle of attack</em>. Hoe groter de hoek, hoe meer lift. Maar wordt de hoek te groot, dan laat de stroming los van de vleugel en valt de lift ineens weg. Dat heet overtrekken (<em>stall</em>).</p></div>
-      </div>
+      <ul class="points">
+        <li><strong>Het vleugelprofiel</strong>: de vorm van de doorsnede van de vleugel. Een bolle bovenkant en een vlakkere onderkant zorgen ervoor dat het water boven de vleugel sneller stroomt dan eronder. Daardoor is de druk boven lager dan onder, en dat drukverschil duwt de vleugel omhoog.</li>
+        <li><strong>De invalshoek</strong>: de hoek waaronder de vleugel het water in snijdt, ook wel <em>angle of attack</em>. Hoe groter de hoek, hoe meer lift. Maar wordt de hoek te groot, dan laat de stroming los van de vleugel en valt de lift ineens weg. Dat heet overtrekken (<em>stall</em>).</li>
+      </ul>
       <p>Onze hydrofoils hebben een NACA 2412-profiel: 2% gewelfd en op het dikste punt 12% zo dik als de vleugel van voor- tot achterkant lang is. We gebruiken een invalshoek van 5°.</p>
 
       <h3>Een rekenvoorbeeld</h3>
@@ -77,13 +77,13 @@
 
     <section>
       <h2>De onderdelen</h2>
-      <div class="cards">
-        <div class="card"><h3>Romp</h3><p>V6-romp van de Young Solar Challenge: 5,5&nbsp;m lang, 141&nbsp;cm breed.</p></div>
-        <div class="card"><h3>Draagvleugels</h3><p>Hydrofoils met NACA 2412-profiel, invalshoek 5°.</p></div>
-        <div class="card"><h3>Energie</h3><p>Zonnepanelen op de boot.</p></div>
-        <div class="card"><h3>Aandrijving</h3><p>Torqeedo-elektromotor met lange staart: 3.0 (3&nbsp;kW) of 6.0 (6&nbsp;kW), keuze volgt.</p></div>
-        <div class="card"><h3>Besturing</h3><p>Zelf ingerichte stuurinrichting.</p></div>
-      </div>
+      <ul class="points">
+        <li><strong>Romp</strong>: V6-romp van de Young Solar Challenge, 5,5&nbsp;m lang en 141&nbsp;cm breed</li>
+        <li><strong>Draagvleugels</strong>: hydrofoils met een NACA 2412-profiel en een invalshoek van 5°</li>
+        <li><strong>Energie</strong>: zonnepanelen op de boot</li>
+        <li><strong>Aandrijving</strong>: Torqeedo-elektromotor met lange staart, de 3.0 (3&nbsp;kW) of de 6.0 (6&nbsp;kW); de keuze volgt nog</li>
+        <li><strong>Besturing</strong>: zelf ingerichte stuurinrichting</li>
+      </ul>
     </section>
   </main>
 
