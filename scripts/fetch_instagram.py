@@ -7,6 +7,7 @@ Afbeeldingen worden in de repository gezet, zodat de site geen scripts of cookie
 import json
 import os
 import pathlib
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -33,15 +34,18 @@ def to_entries(media):
 
 
 def main():
-    token = os.environ.get("IG_TOKEN")
+    token = (os.environ.get("IG_TOKEN") or "").strip().strip('"')  # spaties, enters of aanhalingstekens uit het secret halen
     if not token:
         print("IG_TOKEN ontbreekt; Instagram-updates overgeslagen.")
         return
 
     def get(path, **query):
         query["access_token"] = token
-        with urllib.request.urlopen(f"{API}/{path}?{urllib.parse.urlencode(query)}", timeout=30) as r:
-            return json.load(r)
+        try:
+            with urllib.request.urlopen(f"{API}/{path}?{urllib.parse.urlencode(query)}", timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:  # Meta legt in de body uit wat er mis is; de body bevat het token niet
+            raise RuntimeError(f"Instagram API-fout bij {path} ({e.code}): {e.read().decode('utf-8', 'replace')}") from None
 
     # shortcut: verversen verlengt het token alleen als Meta dezelfde tokenstring houdt; werkt het na 60 dagen niet meer, zet dan met de hand een nieuw IG_TOKEN.
     try:
@@ -49,6 +53,8 @@ def main():
     except Exception as e:  # verversen is een extraatje; ophalen mag doorgaan
         print("Token verversen mislukt:", e)
 
+    if not token.startswith("IG"):
+        print("Let op: dit token begint niet met 'IG'. Tokens van Facebook (beginnen met 'EAA') werken niet met deze Instagram API.")
     media = get("me/media", fields="id,caption,media_type,media_url,thumbnail_url,permalink,timestamp",
                 limit=AANTAL)["data"]
     entries = to_entries(media)
