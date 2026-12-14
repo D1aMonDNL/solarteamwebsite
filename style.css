@@ -23,6 +23,12 @@
 h1, h2, h3 { font-family: "Berlin Sans FB Demi", "Fredoka", system-ui, sans-serif; font-weight: 700; }
 
 * { box-sizing: border-box; }
+/* eigen scrollbalk: blauwe greep op roze baan (Firefox/Chrome via scrollbar-color, Safari via -webkit-) */
+html { scrollbar-color: var(--accent) var(--bg-alt); }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--bg-alt); }
+::-webkit-scrollbar-thumb { background: var(--accent); border: 3px solid var(--bg-alt); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #5fc0f5; }
 body {
   margin: 0;
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
