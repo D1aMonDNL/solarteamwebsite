@@ -14,3 +14,18 @@ Nog in te vullen: sponsorlogo's en eventueel teamnamen en foto's van de boot.
 - Alleen de hero is gecentreerd; alle andere secties staan links uitgelijnd.
 - Knoppen altijd in een `div.buttons`; één `button` (blauw) als hoofdactie, de rest `button secondary`.
 - Inhoud in blokken via `.cards` / `.card`; uitgelichte tekst via `.goal` of `.formula`.
+
+## Ontwerpregels (uit "10 Niche Design Hacks" en "17 Design Polish Tips", Charles Liu)
+
+Toegepast:
+- Concentrische hoeken: een afgerond element binnen een afgerond vlak krijgt radius = buitenradius − tussenruimte (geen losse witte vlakjes binnen kaarten).
+- Randen met transparantie (`--border`), zodat ze op elke achtergrond passen.
+- Geen witte vlakken achter logo's/producten; logo's met transparante achtergrond.
+- Meta-tags + voorbeeldafbeelding (`og:*`) op elke pagina.
+- Alle tinten uit één kleurfamilie (tokens in `:root`), één ontwerpsysteem.
+- Knoppen op één regel (`white-space: nowrap`).
+- Zichtbare focusrand voor toetsenbordgebruikers (`:focus-visible`), die de vorm van het element volgt.
+- Actieve menu-items verspringen niet (vaste onderrand, alleen kleur wisselt).
+- Niets scrollt zijwaarts op telefoons; geen dunne, kleine tekst.
+
+Gebruiken zodra het van toepassing is: OKLCH voor paletten en verlopen, `dvh`/`svh` i.p.v. `vh`, maskers aan de randen van carrousels, gelijke lijndikte voor iconen en tekst, `mix-blend-mode: multiply` voor productfoto's op wit, schaduwen getint in de achtergrondkleur, urgentie ook in woorden (niet alleen rood), animaties ≥ 24 fps, doorgestreepte nullen in codes, hangende aanhalingstekens.

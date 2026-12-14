@@ -9,7 +9,7 @@
   --accent: #8fd4ff;
   --accent-text: #001e30;
   --red: #ff6f78;
-  --border: #f4a9b2;
+  --border: rgb(0 30 48 / .12);
 }
 
 /* Kopjes: Berlin Sans FB Demi als die op het apparaat staat (Windows/Office).
@@ -68,8 +68,10 @@ p { color: var(--muted); }
   color: var(--accent-text);
   font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
 }
 .button:hover, .button:focus-visible { filter: brightness(1.05); }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .button.secondary { background: var(--card); border: 1px solid var(--border); }
 
 .cards, .team, .specs, .sponsors {
@@ -127,7 +129,7 @@ section > h3 { margin-top: 2.5rem; }
 .sponsors { grid-template-columns: repeat(auto-fit, minmax(12rem, 18rem)); }
 .sponsors > span { display: grid; place-items: center; text-align: center; color: var(--muted); border-style: dashed; }
 .sponsor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; color: var(--text); text-decoration: none; }
-.sponsor img { display: block; width: 100%; max-width: 14rem; height: auto; padding: .75rem; background: #fff; border-radius: .5rem; }
+.sponsor img { display: block; width: 100%; max-width: 14rem; height: auto; }
 .sponsor:hover { border-color: var(--red); }
 
 .buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
