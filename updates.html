@@ -41,8 +41,8 @@
     <section>
       <h2>Inzamelactie</h2>
       <div id="gfm" hidden>
-        <p id="gfm-tekst"></p>
-        <div class="progress" role="progressbar" aria-labelledby="gfm-tekst"><span id="gfm-balk"></span></div>
+        <p class="gfm-tekst" id="gfm-tekst"></p>
+        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-labelledby="gfm-tekst"><span></span></div>
         <ul class="points" id="gfm-mijlpalen"></ul>
       </div>
       <div class="buttons">
@@ -58,29 +58,9 @@
   </main>
 
   <script>
-    // Gegevens komen uit updates/*.json: instagram.json vult de workflow automatisch, gofundme.json werk je met de hand bij.
+    // Instagram-posts uit updates/instagram.json (automatisch gevuld door de workflow); GoFundMe staat in gofundme.js.
     const datum = d => new Date(d + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-    const euro = n => n.toLocaleString('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
     const laad = f => fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
-
-    laad('updates/gofundme.json').then(g => {
-      if (!g || !(g.doel > 0) || !(g.opgehaald >= 0)) return;
-      const pct = Math.min(100, Math.round(100 * g.opgehaald / g.doel));
-      document.getElementById('gfm-tekst').textContent =
-        euro(g.opgehaald) + ' van ' + euro(g.doel) + ' opgehaald (' + pct + '%)' + (g.bijgewerkt ? ', bijgewerkt op ' + datum(g.bijgewerkt) : '') + '.';
-      const balk = document.getElementById('gfm-balk');
-      balk.style.width = pct + '%';
-      balk.parentElement.setAttribute('aria-valuenow', pct);
-      const lijst = document.getElementById('gfm-mijlpalen');
-      for (const m of [25, 50, 75, 100]) {
-        if (pct < m) break;
-        const li = document.createElement('li');
-        li.innerHTML = '<strong></strong>';
-        li.firstChild.textContent = m === 100 ? 'Doel bereikt' : m + '% van ons doel bereikt';
-        lijst.prepend(li);
-      }
-      document.getElementById('gfm').hidden = false;
-    });
 
     laad('updates/instagram.json').then(posts => {
       if (!Array.isArray(posts) || !posts.length) return;
@@ -103,6 +83,7 @@
       document.getElementById('ig-leeg').append('Meer op ', Object.assign(document.createElement('a'), { href: 'https://www.instagram.com/solarteamhydrovolt/', rel: 'noopener', textContent: '@solarteamhydrovolt' }), '.');
     });
   </script>
+  <script src="gofundme.js" defer></script>
 
   <footer>
     <p>© 2026 Solarteam Hydrovolt · <a href="mailto:info@solarteamhydrovolt.nl">info@solarteamhydrovolt.nl</a> · <a href="https://www.instagram.com/solarteamhydrovolt/" rel="noopener">@solarteamhydrovolt</a> · <a href="https://www.gofundme.com/f/solarteam-hydrovolt" rel="noopener">GoFundMe</a></p>
