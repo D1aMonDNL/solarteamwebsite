@@ -27,7 +27,7 @@ if (typeof document !== 'undefined') {
   const laad = f => fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
   const TITEL = EN
-    ? { 100: 'We reached our goal!', 75: 'Three quarters of our goal reached', 50: 'Halfway to our goal', 25: 'A quarter of our goal reached' }
+    ? { 100: 'Our goal has been reached!', 75: 'Three quarters of our goal reached', 50: 'Halfway to our goal', 25: 'A quarter of our goal reached' }
     : { 100: 'Ons doel is bereikt!', 75: 'Driekwart van ons doel bereikt', 50: 'Halverwege ons doel', 25: 'Een kwart van ons doel bereikt' };
   const GFM = 'https://www.gofundme.com/f/solarteam-hydrovolt';
 
@@ -49,8 +49,8 @@ if (typeof document !== 'undefined') {
         li.append(
           el('h3', { textContent: it.mijlpaal ? TITEL[it.mijlpaal] : euro(it.bedrag) + (EN ? ' raised' : ' opgehaald') }),
           el('p', { className: 'feed-tekst', textContent: EN
-            ? 'We have now raised ' + euro(it.bedrag) + (g.doel > 0 ? ' of our ' + euro(g.doel) + ' goal' : '') + '. Thank you to everyone who supports us!'
-            : 'We hebben nu ' + euro(it.bedrag) + ' opgehaald' + (g.doel > 0 ? ' van ons doel van ' + euro(g.doel) : '') + '. Bedankt aan iedereen die ons steunt!' }),
+            ? 'Our team has now raised ' + euro(it.bedrag) + (g.doel > 0 ? ' of our ' + euro(g.doel) + ' goal' : '') + '. Thank you to everyone who supports us!'
+            : 'Ons team heeft nu ' + euro(it.bedrag) + ' opgehaald' + (g.doel > 0 ? ' van het doel van ' + euro(g.doel) : '') + '. Dank aan iedereen die ons steunt!' }),
           el('a', { href: GFM, rel: 'noopener', textContent: EN ? 'Support us on GoFundMe' : 'Steun ons via GoFundMe' }));
       }
       feed.append(li);
