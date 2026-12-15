@@ -20,11 +20,15 @@ function gfmItems(g) {
 if (typeof module !== 'undefined') module.exports = { gfmItems };
 
 if (typeof document !== 'undefined') {
-  const datum = d => new Date(d + 'T12:00:00').toLocaleDateString('nl-NL', { day: 'numeric', month: 'long', year: 'numeric' });
-  const euro = n => n.toLocaleString('nl-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  const EN = document.documentElement.lang === 'en';
+  const loc = EN ? 'en-GB' : 'nl-NL';
+  const datum = d => new Date(d + 'T12:00:00').toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' });
+  const euro = n => n.toLocaleString(loc, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
   const laad = f => fetch(f, { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).catch(() => null);
   const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
-  const TITEL = { 100: 'Ons doel is bereikt!', 75: 'Driekwart van ons doel bereikt', 50: 'Halverwege ons doel', 25: 'Een kwart van ons doel bereikt' };
+  const TITEL = EN
+    ? { 100: 'We reached our goal!', 75: 'Three quarters of our goal reached', 50: 'Halfway to our goal', 25: 'A quarter of our goal reached' }
+    : { 100: 'Ons doel is bereikt!', 75: 'Driekwart van ons doel bereikt', 50: 'Halverwege ons doel', 25: 'Een kwart van ons doel bereikt' };
   const GFM = 'https://www.gofundme.com/f/solarteam-hydrovolt';
 
   Promise.all([laad('updates/instagram.json'), laad('updates/gofundme.json')]).then(([ig, g]) => {
@@ -38,14 +42,16 @@ if (typeof document !== 'undefined') {
       const li = el('li', {}, meta);
       if (it.type === 'instagram') {
         li.append(
-          el('a', { href: it.link, rel: 'noopener' }, el('img', { src: it.image, alt: it.caption ? it.caption.slice(0, 120) : 'Instagram-post', loading: 'lazy' })),
+          el('a', { href: it.link, rel: 'noopener' }, el('img', { src: it.image, alt: it.caption ? it.caption.slice(0, 120) : 'Instagram post', loading: 'lazy' })),
           el('p', { className: 'feed-tekst', textContent: it.caption }),
-          el('a', { href: it.link, rel: 'noopener', textContent: 'Bekijk op Instagram' }));
+          el('a', { href: it.link, rel: 'noopener', textContent: EN ? 'View on Instagram' : 'Bekijk op Instagram' }));
       } else {
         li.append(
-          el('h3', { textContent: it.mijlpaal ? TITEL[it.mijlpaal] : euro(it.bedrag) + ' opgehaald' }),
-          el('p', { className: 'feed-tekst', textContent: 'We hebben nu ' + euro(it.bedrag) + ' opgehaald' + (g.doel > 0 ? ' van ons doel van ' + euro(g.doel) : '') + '. Bedankt aan iedereen die ons steunt!' }),
-          el('a', { href: GFM, rel: 'noopener', textContent: 'Steun ons via GoFundMe' }));
+          el('h3', { textContent: it.mijlpaal ? TITEL[it.mijlpaal] : euro(it.bedrag) + (EN ? ' raised' : ' opgehaald') }),
+          el('p', { className: 'feed-tekst', textContent: EN
+            ? 'We have now raised ' + euro(it.bedrag) + (g.doel > 0 ? ' of our ' + euro(g.doel) + ' goal' : '') + '. Thank you to everyone who supports us!'
+            : 'We hebben nu ' + euro(it.bedrag) + ' opgehaald' + (g.doel > 0 ? ' van ons doel van ' + euro(g.doel) : '') + '. Bedankt aan iedereen die ons steunt!' }),
+          el('a', { href: GFM, rel: 'noopener', textContent: EN ? 'Support us on GoFundMe' : 'Steun ons via GoFundMe' }));
       }
       feed.append(li);
     }
