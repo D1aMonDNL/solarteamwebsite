@@ -92,12 +92,12 @@ p a, .feed a { color: var(--ink); font-weight: 600; text-decoration-color: var(-
 .button:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); }
 .button:active { transform: translateY(1px); box-shadow: 0 6px 14px -6px rgb(0 90 160 / .3); }
 
-/* Welkom: grote kop links, boot rechts op een roze schijf met draaiende cirkelbogen */
+/* kop op elke pagina: grote titel links, beeld rechts op een roze schijf met draaiende cirkelbogen */
 .hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
 .hero > p { font-size: 1.25rem; }
-.hero.home { display: grid; gap: 2rem 3rem; align-items: center; grid-template-columns: 1fr; }
-@media (min-width: 52rem) { .hero.home { grid-template-columns: 1.25fr .75fr; } }
-.hero.home p { font-size: 1.3rem; margin: 0 0 2rem; }
+.hero.split { display: grid; gap: 2rem 3rem; align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 52rem) { .hero.split { grid-template-columns: 1.25fr .75fr; } }
+.hero.split p { font-size: 1.3rem; margin: 0 0 2rem; }
 .hero-art { position: relative; width: min(80%, 26rem); aspect-ratio: 1; margin: 0 auto; display: grid; place-items: center; }
 .hero-art::before {
   content: ""; position: absolute; inset: 9%; border-radius: 50%;
@@ -105,14 +105,23 @@ p a, .feed a { color: var(--ink); font-weight: 600; text-decoration-color: var(-
   box-shadow: 0 24px 50px -18px rgb(240 120 140 / .55);
 }
 .hero-art img { position: relative; width: 112%; max-width: none; height: auto; }
+.hero-art img.tekening { width: 108%; }
+/* Het team: drie portretten op de schijf */
+.portretten > img, .portretten .mb { position: absolute; width: 40%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: var(--shadow); }
+.portretten > img:nth-of-type(1) { left: 12%; top: 14%; }
+.portretten .mb { right: 10%; top: 26%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #fff, #e3f3ff); font: 700 2rem/1 "Berlin Sans FB Demi", "Fredoka", sans-serif; }
+.portretten > img:nth-of-type(2) { left: 30%; bottom: 8%; }
 .arc { position: absolute; inset: 0; border-radius: 50%; border: 2px solid transparent; border-top-color: var(--sky); border-right-color: var(--sky); }
 .arc + .arc { inset: -6%; border: 1px dashed transparent; border-bottom-color: var(--sky); border-left-color: var(--sky); }
 
 /* tegels: korte punten naast elkaar */
-.tiles { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.tiles { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .tiles li { padding: 1.5rem; background: linear-gradient(#fff, #f6fbff); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted); }
 .tiles strong { display: block; margin-bottom: .5rem; font: 700 1.35rem/1.15 "Berlin Sans FB Demi", "Fredoka", sans-serif; color: var(--ink); }
-@media (min-width: 52rem) { .tiles li:nth-child(2) { margin-top: 1.5rem; } }
+@media (min-width: 52rem) { .tiles li:nth-child(even) { margin-top: 1.5rem; } }
+/* genummerde stappen: groot nummer boven het kopje */
+ol.tiles { counter-reset: stap; }
+ol.tiles li::before { counter-increment: stap; content: counter(stap); display: block; margin-bottom: .35rem; font: 700 2.8rem/1 "Berlin Sans FB Demi", "Fredoka", sans-serif; color: var(--blue); }
 
 /* grote cirkelboog uit het logo, afgesneden over de rand van een band */
 .band-blue::after {
@@ -171,6 +180,7 @@ section > h3 { margin-top: 2.5rem; }
 .feed h3 { margin: 0 0 .25rem; }
 .feed img { display: block; width: 100%; max-width: 30rem; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
 .feed-tekst { white-space: pre-line; margin: .75rem 0 .5rem; }
+.band-blue .feed li { margin-bottom: 1.5rem; padding: 1.5rem; border: 0; background: linear-gradient(#fff, #f6fbff); border-radius: var(--radius); box-shadow: var(--shadow); }
 
 /* team: "Lees meer" opent het teamlid via #naam: foto links, naam + tekst rechts, de rest verborgen */
 .team, .sponsors { display: grid; gap: 1.5rem; }
@@ -217,7 +227,9 @@ footer a { color: var(--ink); text-decoration-color: var(--blue); text-underline
   .arc + .arc { animation-duration: 70s; animation-direction: reverse; }
   .band-blue::after { animation: draai 90s linear infinite; }
   @keyframes draai { to { rotate: 360deg; } }
-  .hero-art img { animation: dobber 6s ease-in-out infinite; }
+  .hero-art img, .portretten .mb { animation: dobber 6s ease-in-out infinite; }
+  .portretten .mb { animation-delay: -2s; }
+  .portretten > img:nth-of-type(2) { animation-delay: -4s; }
   @keyframes dobber { 50% { translate: 0 -.6rem; rotate: -1.5deg; } }
 
   @supports (animation-timeline: view()) {
@@ -235,6 +247,7 @@ footer a { color: var(--ink); text-decoration-color: var(--blue); text-underline
     section:not(.hero) > :not(.tiles, .timeline), .tiles li, .sponsors > * { animation: binnen linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
     .tiles li:nth-child(2) { animation-range: entry 15% cover 30%; }
     .tiles li:nth-child(3) { animation-range: entry 30% cover 35%; }
+    .tiles li:nth-child(4) { animation-range: entry 45% cover 40%; }
     @keyframes binnen { from { opacity: 0; translate: 0 2.5rem; scale: .97; } }
     /* de tijdlijn tekent zich van links naar rechts (op de telefoon van boven naar beneden) */
     .timeline { animation: teken linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }

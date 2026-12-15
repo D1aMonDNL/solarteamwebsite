@@ -20,7 +20,7 @@
   <link rel="alternate" hreflang="en" href="https://solarteamhydrovolt.nl/boot-en.html">
   <link rel="icon" href="logo.png">
   <script src="taal.js"></script>
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
   <header class="nav">
@@ -40,23 +40,26 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero split">
+      <div>
       <h1>De boot</h1>
       <p>De V6-romp van de Young Solar Challenge, met hydrofoils eronder. Hier lees je hoe dat werkt en waar de boot uit bestaat.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="arc"></span><span class="arc"></span><img class="tekening" src="tekening-foil.svg" alt="" width="400" height="400"></div>
     </section>
 
-    <section>
+    <section class="band-blue">
       <h2>Hoe werkt een hydrofoil?</h2>
       <p>Een hydrofoil is een draagvleugel onder de boot. Hij werkt net als de vleugel van een vliegtuig, maar dan in het water.</p>
-      <ol class="points">
-        <li><strong>Snelheid maken</strong>: de boot vaart eerst gewoon, met de romp in het water.</li>
-        <li><strong>Opwaartse kracht</strong>: zodra de boot snel genoeg gaat, zorgen de draagvleugels voor genoeg lift om de romp op te tillen.</li>
-        <li><strong>Vliegen</strong>: de romp komt los van het water. Alleen de vleugels blijven onder water, waardoor de weerstand veel kleiner wordt.</li>
+      <ol class="tiles">
+        <li><strong>Snelheid maken</strong> De boot vaart eerst gewoon, met de romp in het water.</li>
+        <li><strong>Opwaartse kracht</strong> Zodra de boot snel genoeg gaat, zorgen de draagvleugels voor genoeg lift om de romp op te tillen.</li>
+        <li><strong>Vliegen</strong> De romp komt los van het water. Alleen de vleugels blijven onder water, waardoor de weerstand veel kleiner wordt.</li>
       </ol>
       <p>Minder weerstand betekent dat de boot met dezelfde zonne-energie sneller en verder kan varen. Dat is precies wat je wilt als de zon je enige energiebron is.</p>
     </section>
 
-    <section class="band-white">
+    <section>
       <h2>De natuurkunde achter de lift</h2>
       <p>Hoeveel kracht een draagvleugel omhoog levert, bereken je met de liftformule:</p>
       <p class="formula"><var>F</var><sub>lift</sub> = ½ · <var>ρ</var> · <var>S</var> · <var>v</var><sup>2</sup> · <var>C</var><sub>L</sub></p>
@@ -73,9 +76,9 @@
       <p>Water is ongeveer 820 keer zo dicht als lucht. Daardoor kan een draagvleugel onder water veel kleiner zijn dan de vleugel van een vliegtuig en toch genoeg lift geven.</p>
 
       <h3>Wat bepaalt de liftcoëfficiënt?</h3>
-      <ul class="points">
-        <li><strong>Het vleugelprofiel</strong>: de vorm van de doorsnede van de vleugel. Een bolle bovenkant en een vlakkere onderkant zorgen ervoor dat het water boven de vleugel sneller stroomt dan eronder. Daardoor is de druk boven lager dan onder, en dat drukverschil duwt de vleugel omhoog.</li>
-        <li><strong>De invalshoek</strong>: de hoek waaronder de vleugel het water in snijdt, ook wel <em>angle of attack</em>. Hoe groter de hoek, hoe meer lift. Maar wordt de hoek te groot, dan laat de stroming los van de vleugel en valt de lift ineens weg. Dat heet overtrekken (<em>stall</em>).</li>
+      <ul class="tiles">
+        <li><strong>Het vleugelprofiel</strong> De vorm van de doorsnede van de vleugel. Een bolle bovenkant en een vlakkere onderkant zorgen ervoor dat het water boven de vleugel sneller stroomt dan eronder. Daardoor is de druk boven lager dan onder, en dat drukverschil duwt de vleugel omhoog.</li>
+        <li><strong>De invalshoek</strong> De hoek waaronder de vleugel het water in snijdt, ook wel <em>angle of attack</em>. Hoe groter de hoek, hoe meer lift. Maar wordt de hoek te groot, dan laat de stroming los van de vleugel en valt de lift ineens weg. Dat heet overtrekken (<em>stall</em>).</li>
       </ul>
       <p>Onze hydrofoils hebben een NACA 2412-profiel: 2% gewelfd en op het dikste punt 12% zo dik als de vleugel van voor- tot achterkant lang is. Ons team gebruikt een invalshoek van 5°.</p>
 
@@ -83,12 +86,12 @@
       <p>Stel: een vleugel van 0,10&nbsp;m², een snelheid van 5,0&nbsp;m/s (18&nbsp;km/u) en een liftcoëfficiënt van 0,50. Dan is de lift ½ · 1,0 · 10³ · 0,10 · 5,0² · 0,50 ≈ 6,3 · 10²&nbsp;N. Dat is genoeg om ongeveer 64&nbsp;kg te dragen. Dit zijn voorbeeldgetallen, niet de waarden van onze boot.</p>
     </section>
 
-    <section id="sleeptest">
+    <section id="sleeptest" class="band-white">
       <h2>De sleeptest</h2>
       <p>Ons team deed in december 2026 een sleeptest. Het doel was om de wrijvingscoëfficiënt van de romp te bepalen. Daarvoor was één meting genoeg, bij een snelheid van 12&nbsp;km/u.</p>
-      <ol class="points">
-        <li><strong>Slepen</strong>: de boot wordt met een lijn voortgetrokken. Een krachtmeter in de sleeplijn meet hoeveel kracht daarvoor nodig is.</li>
-        <li><strong>Constante snelheid</strong>: de boot vaart met een constante snelheid van 12&nbsp;km/u. De trekkracht is dan precies even groot als de weerstand van het water op de romp.</li>
+      <ol class="tiles">
+        <li><strong>Slepen</strong> De boot wordt met een lijn voortgetrokken. Een krachtmeter in de sleeplijn meet hoeveel kracht daarvoor nodig is.</li>
+        <li><strong>Constante snelheid</strong> De boot vaart met een constante snelheid van 12&nbsp;km/u. De trekkracht is dan precies even groot als de weerstand van het water op de romp.</li>
       </ol>
       <p>De wrijvingscoëfficiënt (<var>C</var><sub>f</sub>) is een getal zonder eenheid dat aangeeft hoeveel weerstand het water op de romp geeft, gecorrigeerd voor de snelheid en het oppervlak. Je berekent hem uit de gemeten trekkracht:</p>
       <p class="formula"><var>C</var><sub>f</sub> = <var>F</var><sub>w</sub> / (½ · <var>ρ</var> · <var>v</var><sup>2</sup> · <var>S</var>)</p>
@@ -101,13 +104,13 @@
       <p>Met de wrijvingscoëfficiënt kan ons team bij benadering uitrekenen hoeveel weerstand de romp bij andere snelheden heeft, zonder elke snelheid apart te meten.</p>
     </section>
 
-    <section class="band-white">
+    <section>
       <h2>De onderdelen</h2>
-      <ul class="points">
-        <li><strong>Romp</strong>: V6-romp van de Young Solar Challenge, 5,5&nbsp;m lang en 1,4&nbsp;m breed</li>
-        <li><strong>Draagvleugels</strong>: aluminium hydrofoils voor en achter, met een NACA 2412-profiel en een invalshoek van 5°</li>
-        <li><strong>Energie</strong>: zonnepanelen op de boot</li>
-        <li><strong>Aandrijving</strong>: Torqeedo-elektromotor met lange staart, de 3.0 (3,0&nbsp;kW) of de 6.0 (6,0&nbsp;kW); de keuze volgt nog</li>
+      <ul class="tiles">
+        <li><strong>Romp</strong> V6-romp van de Young Solar Challenge, 5,5&nbsp;m lang en 1,4&nbsp;m breed</li>
+        <li><strong>Draagvleugels</strong> Aluminium hydrofoils voor en achter, met een NACA 2412-profiel en een invalshoek van 5°</li>
+        <li><strong>Energie</strong> Zonnepanelen op de boot</li>
+        <li><strong>Aandrijving</strong> Torqeedo-elektromotor met lange staart, de 3.0 (3,0&nbsp;kW) of de 6.0 (6,0&nbsp;kW); de keuze volgt nog</li>
       </ul>
     </section>
   </main>

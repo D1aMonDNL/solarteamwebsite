@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- envelop met hartje: steunen en contact -->
+  <g transform="rotate(-6 200 210)">
+    <rect x="80" y="130" width="240" height="160" rx="14" fill="#fff" stroke="#163246" stroke-width="3"/>
+    <path d="M84 140 L200 225 L316 140" stroke="#163246" stroke-width="3"/>
+    <path d="M84 282 L170 205 M316 282 L230 205" stroke="#7cc6f7" stroke-width="2.5"/>
+    <rect x="262" y="146" width="40" height="46" rx="4" stroke="#7cc6f7" stroke-width="2" stroke-dasharray="4 4"/>
+  </g>
+  <path d="M200 118 C200 96 168 88 160 110 C150 88 118 96 118 118 C118 142 160 160 160 160 C160 160 200 142 200 118Z" transform="translate(130 -20) scale(.85)" fill="#f0222e" stroke="#163246" stroke-width="3"/>
+  <g stroke="#7cc6f7" stroke-width="2.5" stroke-dasharray="10 9">
+    <path d="M40 330 C110 316 170 340 240 326 S330 310 370 318"/>
+  </g>
+</svg>

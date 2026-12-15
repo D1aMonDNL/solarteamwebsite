@@ -10,13 +10,13 @@ Nog in te vullen: sponsorlogo's en eventueel teamnamen en foto's van de boot.
 
 ## Vaste indeling
 
-- Elke pagina: compacte balk (`header.nav`: bootlogo + naam, menu, taalkeuze), `section.hero` (grote titel + korte tekst, links uitgelijnd), daarna `section`s, footer. Welkom heeft `section.hero.home` met de boot rechts.
+- Elke pagina: compacte balk (`header.nav`: bootlogo + naam, menu, taalkeuze), `section.hero.split` (grote titel + korte tekst links, beeld op een roze schijf rechts), daarna `section`s, footer. Beelden: de boot (Welkom, Ons verhaal), `tekening-foil.svg` (De boot), de portretten (Het team), `tekening-updates.svg` en `tekening-contact.svg`.
 - Stijl: lichtblauwe basis, bootblauw als tweede kleur, bannerroze alleen als accent (schijf achter de boot, "nu" in de tijdlijn, sponsor-oproep, footer). Zacht: geen donkere randen, afgeronde hoeken, zachte blauwe schaduwen, subtiele verlopen.
-- Ritme: elke tweede inhoudssectie krijgt `class="band-white"` (witte band over de hele breedte); op Welkom is er ook een `band-blue`.
+- Ritme: na de kop wisselen witte banden (`band-white`) en lichtblauw af; per pagina springt één onderdeel eruit met een blauwe band (`band-blue`).
 - Lettertypen: koppen in Berlin Sans FB Demi (zoals het logo) met Fredoka als vervanging; lopende tekst in Outfit (`fonts/`, OFL).
 - Knoppen altijd in een `div.buttons`; de hoofdactie krijgt `button primary` (blauw), de rest is `button` (wit).
 - Sponsorlogo's staan in een vak van gelijke hoogte (`.sponsor img`, `object-fit: contain`), zodat de bedrijfsnamen eronder op één lijn staan. Nieuwe sponsor: logo met transparante achtergrond, ongeveer 600 px breed.
-- Opsommingen als lijst (`ul.points` / `ol.points`, **kopje**: uitleg). Korte losse punten mogen als tegels (`ul.tiles`, kopje zonder dubbele punt). Formules via `.formula`.
+- Opsommingen met een kopje zijn tegels (`ul.tiles`, of `ol.tiles` voor stappen met grote nummers): `<li><strong>Kopje</strong> Uitleg</li>`, zonder dubbele punt. Uitleg van symbolen bij formules blijft een lijst (`ul.points`). Formules via `.formula`.
 - Beweging: draaiende cirkelbogen, dobberende boot, en tijdens het scrollen een voortgangsbalk, opstijgende boot, binnenschuivende onderdelen en een tijdlijn die zich tekent. Alles staat uit bij "minder beweging"; de scroll-animaties werken in browsers met `animation-timeline` (Chrome, Edge, Safari).
 - `boot-logo.png` is de boot uit `banner.jpg` met doorzichtige achtergrond.
 
