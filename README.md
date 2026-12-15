@@ -17,7 +17,7 @@ Nog in te vullen: sponsorlogo's en eventueel teamnamen en foto's van de boot.
 - Knoppen altijd in een `div.buttons`; de hoofdactie krijgt `button primary` (blauw), de rest is `button` (wit).
 - Sponsorlogo's staan in een vak van gelijke hoogte (`.sponsor img`, `object-fit: contain`), zodat de bedrijfsnamen eronder op één lijn staan. Nieuwe sponsor: logo met transparante achtergrond, ongeveer 600 px breed.
 - Opsommingen met een kopje zijn tegels (`ul.tiles`, of `ol.tiles` voor stappen met grote nummers): `<li><strong>Kopje</strong> Uitleg</li>`, zonder dubbele punt. Uitleg van symbolen bij formules blijft een lijst (`ul.points`). Formules via `.formula`.
-- Beweging: draaiende cirkelbogen, dobberende boot, en tijdens het scrollen een voortgangsbalk, opstijgende boot, binnenschuivende onderdelen en een tijdlijn die zich tekent. Alles staat uit bij "minder beweging"; de scroll-animaties werken in browsers met `animation-timeline` (Chrome, Edge, Safari).
+- Beweging (`speels.js` + CSS): koppen verschijnen van wazig naar scherp, tekst schuift zacht omhoog, kaarten en tegels wiebelen even binnen en kantelen mee met de muis. Langs de randen zweven roze ringen, rondjes en gestippelde bogen die meebewegen met scrollen. Verder draaiende cirkelbogen, een dobberend beeld bij de kop dat opstijgt als je scrolt, en een tijdlijn die zich tekent. Alles staat uit bij "minder beweging"; het meebewegen met scrollen werkt in browsers met `animation-timeline` (Chrome, Edge, Safari).
 - `boot-logo.png` is de boot uit `banner.jpg` met doorzichtige achtergrond.
 
 ## Ontwerpregels (uit "10 Niche Design Hacks" en "17 Design Polish Tips", Charles Liu)

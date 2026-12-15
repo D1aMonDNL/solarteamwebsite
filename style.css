@@ -27,6 +27,7 @@ html { scrollbar-color: var(--sky) var(--bg); }
 ::-webkit-scrollbar { width: 12px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--sky); border: 3px solid var(--bg); border-radius: 999px; }
+main { overflow-x: clip; }
 body {
   margin: 0;
   font-family: "Outfit", system-ui, sans-serif;
@@ -77,7 +78,7 @@ p a, .feed a { color: var(--ink); font-weight: 600; text-decoration-color: var(-
 .band-blue { background: linear-gradient(135deg, #2aaeff, #86d3ff); overflow: hidden; }
 .band-white { background: linear-gradient(#fff, #f2f8ff); }
 .band-blue p { color: var(--ink); }
-.band-blue > * { position: relative; z-index: 1; }
+section > * { position: relative; z-index: 1; }
 @media (max-width: 47.99rem) { .band-blue::after { display: none; } }
 
 /* knoppen: licht verloop, zachte schaduw, komen omhoog bij aanwijzen */
@@ -209,8 +210,6 @@ section > h3 { margin-top: 2.5rem; }
 
 /* sponsoren: logo's in even hoge vakken, zodat de namen op één lijn staan */
 .sponsors { grid-template-columns: repeat(auto-fit, minmax(12rem, 18rem)); margin-top: 2rem; }
-.sponsors > * { transition: transform .2s, box-shadow .2s; }
-.sponsors > *:hover { transform: translateY(-4px); box-shadow: var(--shadow-up); }
 .sponsor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; color: var(--ink); text-decoration: none; }
 .sponsor img { display: block; width: 100%; max-width: 14rem; height: 6rem; object-fit: contain; }
 .sponsors .sponsor-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; text-align: center; color: var(--muted); text-decoration: none; background: linear-gradient(135deg, #ffd9dc, var(--pink)); }
@@ -220,7 +219,26 @@ footer { padding: 2.5rem 1rem; background: linear-gradient(#fcc7cb, #f8b8bf); te
 footer p { margin: 0 auto; font-size: .95rem; color: var(--muted); max-width: none; }
 footer a { color: var(--ink); text-decoration-color: var(--blue); text-underline-offset: 3px; }
 
-/* beweging: draaiende bogen, dobberende boot, en animaties tijdens het scrollen; alles uit bij 'minder beweging' */
+/* zwevende vormen langs de randen van elke sectie: een roze ring, een rondje en een gestippelde boog.
+   Ze staan ten opzichte van het scherm (50% - 50vw), zodat ze in smalle en brede secties op dezelfde plek zitten. */
+section::before, section:not(.band-blue, .hero)::after { content: ""; position: absolute; z-index: 0; pointer-events: none; border-radius: 50%; }
+section:nth-of-type(odd)::before { width: 8rem; aspect-ratio: 1; left: calc(50% - 50vw - 3rem); top: 14%; border: 3px solid var(--pink); }
+section:nth-of-type(even)::before { width: 2.2rem; aspect-ratio: 1; right: calc(50% - 50vw + 3vw); top: 16%; background: var(--pink); }
+section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: calc(50% - 50vw - 9rem); bottom: 6%; border: 2px dashed var(--sky); border-right-color: transparent; border-bottom-color: transparent; }
+@media (max-width: 47.99rem) {
+  section:nth-of-type(odd)::before { width: 5rem; left: calc(50% - 50vw - 2.5rem); opacity: .7; }
+  section:nth-of-type(even)::before { width: 1.2rem; }
+}
+
+/* kaarten kantelen mee met de muis (speels.js zet --rx en --ry) en komen omhoog bij aanwijzen */
+.tiles li, .sponsors > *, .team li, .feed li {
+  --rx: 0deg; --ry: 0deg; --til: 0px;
+  transform: perspective(800px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--til));
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+:is(.tiles li, .sponsors > *, .team li, .band-blue .feed li):hover { --til: -4px; box-shadow: var(--shadow-up); }
+
+/* beweging; alles uit bij 'minder beweging' (dan zet speels.js ook niets aan) */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
   .arc { animation: draai 40s linear infinite; }
@@ -232,23 +250,36 @@ footer a { color: var(--ink); text-decoration-color: var(--blue); text-underline
   .portretten > img:nth-of-type(2) { animation-delay: -4s; }
   @keyframes dobber { 50% { translate: 0 -.6rem; rotate: -1.5deg; } }
 
+  /* vormen zweven langzaam */
+  section::before, section:not(.band-blue, .hero)::after { animation: zweef 9s ease-in-out infinite alternate; }
+  section:nth-of-type(even)::before { animation-duration: 6s; }
+  section:not(.band-blue, .hero)::after { animation-duration: 14s; animation-direction: alternate-reverse; }
+  @keyframes zweef { to { transform: translateY(-1.5rem) rotate(25deg); } }
+
+  /* verschijnen zodra iets in beeld komt (speels.js zet .reveal en daarna .in) */
+  .js-reveal .reveal:not(.in) { opacity: 0; }
+  .js-reveal .reveal.in { animation: omhoog .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .js-reveal :is(h1, h2, h3).reveal.in { animation: scherp 1s ease backwards; }
+  .js-reveal :is(.tiles li, .sponsors > *, .team li).reveal.in { animation: wiebel .9s ease backwards; animation-delay: var(--vertraging, 0s); }
+  @keyframes omhoog { from { opacity: 0; translate: 0 1.5rem; } }
+  @keyframes scherp { from { opacity: 0; filter: blur(12px); translate: 0 .4rem; } }
+  @keyframes wiebel {
+    0% { opacity: 0; translate: 0 2rem; rotate: -3deg; }
+    55% { opacity: 1; translate: 0 -4px; rotate: 1.5deg; }
+    80% { rotate: -.5deg; }
+  }
+
   @supports (animation-timeline: view()) {
-    /* voortgangsbalk bovenaan die meeloopt met het scrollen */
-    body::before {
-      content: ""; position: fixed; inset: 0 0 auto; height: 4px; z-index: 20;
-      background: linear-gradient(90deg, var(--pink), var(--blue)); transform-origin: left;
-      animation: vol linear both; animation-timeline: scroll(root);
+    /* vormen bewegen mee met het scrollen (diepte), bovenop het zweven */
+    section::before, section:not(.band-blue, .hero)::after {
+      animation: zweef 9s ease-in-out infinite alternate, diepte linear both;
+      animation-timeline: auto, view();
     }
-    @keyframes vol { from { scale: 0 1; } }
-    /* de boot op Welkom stijgt op en schuift weg als je naar beneden scrolt */
+    section:not(.band-blue, .hero)::after { animation-duration: 14s, auto; animation-direction: alternate-reverse, normal; }
+    @keyframes diepte { from { translate: 0 5rem; } to { translate: 0 -5rem; } }
+    /* het beeld bij de kop stijgt op en schuift weg als je naar beneden scrolt */
     .hero-art { animation: opstijgen linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
     @keyframes opstijgen { to { translate: 4rem -6rem; rotate: -8deg; opacity: .2; } }
-    /* onderdelen schuiven binnen; tegels na elkaar */
-    section:not(.hero) > :not(.tiles, .timeline), .tiles li, .sponsors > * { animation: binnen linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
-    .tiles li:nth-child(2) { animation-range: entry 15% cover 30%; }
-    .tiles li:nth-child(3) { animation-range: entry 30% cover 35%; }
-    .tiles li:nth-child(4) { animation-range: entry 45% cover 40%; }
-    @keyframes binnen { from { opacity: 0; translate: 0 2.5rem; scale: .97; } }
     /* de tijdlijn tekent zich van links naar rechts (op de telefoon van boven naar beneden) */
     .timeline { animation: teken linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
     @keyframes teken { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 -5% 0 -5%); } }
