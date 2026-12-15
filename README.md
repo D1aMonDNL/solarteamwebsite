@@ -10,7 +10,7 @@ Nog in te vullen: foto van Matthijs. Foto's van de boot staan op De boot (`boot-
 
 ## Vaste indeling
 
-- Elke pagina: compacte balk (`header.nav`: bootlogo + naam, menu, taalkeuze), `section.hero.split` (grote titel + korte tekst links, beeld op een roze schijf rechts), daarna `section`s, footer. Beelden: de boot (Welkom, Ons verhaal), `tekening-geraamte.svg` (De boot: het geraamte van de romp in de stijl van het logo), de portretten (Het team), `tekening-updates.svg` en `tekening-contact.svg`.
+- Elke pagina: compacte balk (`header.nav`: bootlogo + naam, menu, taalkeuze), `section.hero.split` (grote titel + korte tekst links, beeld op een roze schijf rechts), daarna `section`s, footer. Beelden: de boot (Welkom, Ons verhaal), een foto van het geraamte (De boot, `boot-foto-1.jpg`), de portretten (Het team), `tekening-updates.svg` en `tekening-contact.svg`.
 - Stijl: lichtblauwe basis, bootblauw als tweede kleur, bannerroze alleen als accent (schijf achter de boot, "nu" in de tijdlijn, sponsor-oproep, footer). Zacht: geen donkere randen, afgeronde hoeken, zachte blauwe schaduwen, subtiele verlopen.
 - Ritme: na de kop wisselen witte banden (`band-white`) en lichtblauw af; per pagina springt één onderdeel eruit met een blauwe band (`band-blue`).
 - Lettertypen: koppen in Berlin Sans FB Demi (zoals het logo) met Fredoka als vervanging; lopende tekst in Outfit (`fonts/`, OFL).

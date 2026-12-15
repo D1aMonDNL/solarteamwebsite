@@ -107,6 +107,7 @@ section > * { position: relative; z-index: 1; }
 }
 .hero-art img { position: relative; width: 112%; max-width: none; height: auto; }
 .hero-art img.tekening { width: 108%; }
+.hero-art img.foto { width: 84%; aspect-ratio: 1; object-fit: cover; object-position: 50% 55%; border-radius: 50%; border: 6px solid #fff; box-shadow: var(--shadow); }
 /* Het team: drie portretten op de schijf */
 .portretten > img, .portretten .mb { position: absolute; width: 40%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: var(--shadow); }
 .portretten > img:nth-of-type(1) { left: 12%; top: 14%; }
