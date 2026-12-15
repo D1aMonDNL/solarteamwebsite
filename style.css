@@ -72,10 +72,10 @@ p { color: var(--muted); max-width: 42rem; }
 p a, .feed a { color: var(--ink); font-weight: 600; text-decoration-color: var(--sky); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* volle breedte-banden: blauw verloop en wit, zodat niet alles hetzelfde is */
-.band-blue, .band-white { max-width: none; }
+/* inhoud blijft in dezelfde kolom als de andere secties (66rem min de zijmarge), links uitgelijnd */
+.band-blue, .band-white { max-width: none; padding-inline: max(clamp(1rem, 4vw, 2.5rem), (100% - 61rem) / 2); }
 .band-blue { background: linear-gradient(135deg, #2aaeff, #86d3ff); overflow: hidden; }
 .band-white { background: linear-gradient(#fff, #f2f8ff); }
-.band-blue > *, .band-white > * { max-width: 61rem; margin-left: auto; margin-right: auto; }
 .band-blue p { color: var(--ink); }
 .band-blue > * { position: relative; z-index: 1; }
 @media (max-width: 47.99rem) { .band-blue::after { display: none; } }
