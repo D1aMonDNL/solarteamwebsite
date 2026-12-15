@@ -9,13 +9,15 @@
     const io = new IntersectionObserver((items) => {
       for (const it of items) if (it.isIntersecting) { it.target.classList.add('in'); io.unobserve(it.target); }
     }, { rootMargin: '0px 0px -8% 0px' });
-    const doelen = document.querySelectorAll(`h1, h2, section > h3, section > p, section > .buttons, section > .points, section > .formula, ${kaarten}`);
+    const doelen = document.querySelectorAll(`h1, h2, section > h3, section > p, section > .buttons, section > .points, section > .formula, section > .timeline, ${kaarten}`);
     for (const el of doelen) {
       el.classList.add('reveal');
       // kaarten naast elkaar komen kort na elkaar binnen
       if (el.matches(kaarten)) el.style.setProperty('--vertraging', `${[...el.parentNode.children].indexOf(el) * 0.12}s`);
       io.observe(el);
     }
+    // stappen van de tijdlijn kort na elkaar
+    document.querySelectorAll('.timeline li').forEach((li, i) => li.style.setProperty('--vertraging', `${0.15 + i * 0.14}s`));
   });
 
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
