@@ -266,7 +266,7 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
   /* verschijnen zodra iets in beeld komt (speels.js zet .reveal en daarna .in) */
   .js-reveal .reveal:not(.in) { opacity: 0; }
   .js-reveal .reveal.in { animation: omhoog .7s cubic-bezier(.2, .7, .2, 1) backwards; }
-  .js-reveal :is(h1, h2, h3).reveal.in { animation: scherp 1s ease backwards; }
+  .js-reveal :is(h1, h2, h3).reveal.in { animation: scherp .45s ease-out backwards; }
   .js-reveal :is(.tiles li, .sponsors > *, .team li, .fotos li).reveal.in { animation: wiebel .9s ease backwards; animation-delay: var(--vertraging, 0s); }
   @keyframes omhoog { from { opacity: 0; translate: 0 1.5rem; } }
   @keyframes scherp { from { opacity: 0; filter: blur(12px); translate: 0 .4rem; } }
