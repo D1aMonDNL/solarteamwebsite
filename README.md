@@ -6,7 +6,7 @@ Lokaal bekijken: open `index.html` in je browser.
 
 Live op https://solarteamhydrovolt.nl (GitHub Pages vanaf `main`, domein in `CNAME`).
 
-Nog in te vullen: sponsorlogo's en eventueel teamnamen en foto's van de boot.
+Nog in te vullen: foto van Matthijs. Foto's van de boot staan op De boot (`boot-foto-*.jpg`, max. 1200 px, zonder metadata; geen herkenbare personen zonder toestemming).
 
 ## Vaste indeling
 

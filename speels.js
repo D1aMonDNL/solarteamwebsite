@@ -3,7 +3,7 @@
 (() => {
   if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   document.documentElement.classList.add('js-reveal');
-  const kaarten = '.tiles li, .sponsors > *, .team li, .feed li';
+  const kaarten = '.tiles li, .sponsors > *, .team li, .feed li, .fotos li';
 
   document.addEventListener('DOMContentLoaded', () => {
     const io = new IntersectionObserver((items) => {
