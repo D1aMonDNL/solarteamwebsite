@@ -119,7 +119,6 @@ section > * { position: relative; z-index: 1; }
 .tiles { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .tiles li { padding: 1.5rem; background: linear-gradient(#fff, #f6fbff); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted); }
 .tiles strong { display: block; margin-bottom: .5rem; font: 700 1.35rem/1.15 "Berlin Sans FB Demi", "Fredoka", sans-serif; color: var(--ink); }
-@media (min-width: 52rem) { .tiles li:nth-child(even) { margin-top: 1.5rem; } }
 /* genummerde stappen: groot nummer boven het kopje */
 ol.tiles { counter-reset: stap; }
 ol.tiles li::before { counter-increment: stap; content: counter(stap); display: block; margin-bottom: .35rem; font: 700 2.8rem/1 "Berlin Sans FB Demi", "Fredoka", sans-serif; color: var(--blue); }
@@ -212,7 +211,6 @@ section > h3 { margin-top: 2.5rem; }
 .fotos { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
 .fotos li { padding: .6rem; background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); rotate: -2deg; }
 .fotos li:nth-child(even) { rotate: 1.5deg; }
-@media (min-width: 52rem) { .fotos li:nth-child(even) { margin-top: 1.5rem; } }
 .fotos li:hover { rotate: 0deg; }
 .fotos a { display: block; }
 .fotos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: .15rem; }
