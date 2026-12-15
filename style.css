@@ -150,7 +150,8 @@ section > h3 { margin-top: 2.5rem; }
 .sponsor-cta strong { color: var(--text); }
 .sponsor-cta:hover { border-color: var(--red); }
 .sponsor { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; color: var(--text); text-decoration: none; }
-.sponsor img { display: block; width: 100%; max-width: 14rem; height: auto; }
+/* elk logo in een even hoog vak, zodat de namen eronder op één lijn staan */
+.sponsor img { display: block; width: 100%; max-width: 14rem; height: 6rem; object-fit: contain; }
 .sponsor:hover { border-color: var(--red); }
 
 .buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
