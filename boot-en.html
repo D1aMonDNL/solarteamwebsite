@@ -85,20 +85,20 @@
 
     <section id="sleeptest">
       <h2>The tow test</h2>
-      <p>In December 2026 our team carried out a tow test. The aim was to determine the Reynolds number. One measurement was enough for that, at a speed of 12&nbsp;km/h.</p>
+      <p>In December 2026 our team carried out a tow test. The aim was to determine the friction coefficient of the hull. One measurement was enough for that, at a speed of 12&nbsp;km/h.</p>
       <ol class="points">
         <li><strong>Towing</strong>: the boat is pulled along on a line. A force gauge in the tow line measures how much force that takes.</li>
         <li><strong>Constant speed</strong>: the boat moves at a constant speed of 12&nbsp;km/h. The towing force is then exactly equal to the water's resistance on the hull.</li>
       </ol>
-      <p>The Reynolds number (<var>Re</var>) describes how the water flows along the hull: smoothly and evenly (laminar) or with eddies (turbulent). It is calculated with:</p>
-      <p class="formula"><var>Re</var> = <var>ρ</var> · <var>v</var> · <var>L</var> / <var>μ</var></p>
+      <p>The friction coefficient (<var>C</var><sub>f</sub>) is a number without units that indicates how much resistance the water exerts on the hull, corrected for speed and surface area. It is calculated from the measured towing force:</p>
+      <p class="formula"><var>C</var><sub>f</sub> = <var>F</var><sub>d</sub> / (½ · <var>ρ</var> · <var>v</var><sup>2</sup> · <var>S</var>)</p>
       <ul class="points">
+        <li><strong><var>F</var><sub>d</sub></strong>: the measured towing force, equal to the drag, in N</li>
         <li><strong><var>ρ</var></strong>: the density of water, in kg/m³</li>
         <li><strong><var>v</var></strong>: the speed, here 12&nbsp;km/h (3.3&nbsp;m/s)</li>
-        <li><strong><var>L</var></strong>: the length along which the water flows, in m</li>
-        <li><strong><var>μ</var></strong>: the dynamic viscosity (thickness) of water, in Pa·s</li>
+        <li><strong><var>S</var></strong>: the wetted surface area of the hull (the part in the water), in m²</li>
       </ul>
-      <p>The Reynolds number lets you compare measurements and calculations at different speeds and sizes, for example with the data for the NACA 2412 profile.</p>
+      <p>With the friction coefficient, our team can approximately calculate the hull's resistance at other speeds without measuring each speed separately.</p>
     </section>
 
     <section>
