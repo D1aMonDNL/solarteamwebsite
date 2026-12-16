@@ -90,6 +90,8 @@ section > * { position: relative; z-index: 1; }
   transition: transform .2s, box-shadow .2s;
 }
 .button.primary { background: linear-gradient(#3cb9ff, #0a9cf5); border-color: transparent; }
+/* op een blauwe band is een blauwe knop niet te zien: daar roze, net als de voortgangsbalk */
+.band-blue .button.primary { background: linear-gradient(#ffe0e3, #f7a8b4); }
 .button:hover { transform: translateY(-3px); box-shadow: var(--shadow-up); }
 .button:active { transform: translateY(1px); box-shadow: 0 6px 14px -6px rgb(0 90 160 / .3); }
 
