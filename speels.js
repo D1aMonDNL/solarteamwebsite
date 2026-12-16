@@ -8,22 +8,26 @@
   document.addEventListener('DOMContentLoaded', () => {
     const io = new IntersectionObserver((items) => {
       for (const it of items) if (it.isIntersecting) { it.target.classList.add('in'); io.unobserve(it.target); }
-    }, { rootMargin: '0px 0px -8% 0px' });
+    }, { rootMargin: '0px 0px 15% 0px' });  // al iets vóór het in beeld komt, zodat niets op zich laat wachten
     const doelen = document.querySelectorAll(`h1, h2, section > h3, section > p, section > .buttons, section > .points, section > .formula, ${kaarten}`);
     for (const el of doelen) {
       el.classList.add('reveal');
       // kaarten naast elkaar komen kort na elkaar binnen
-      if (el.matches(kaarten)) el.style.setProperty('--vertraging', `${[...el.parentNode.children].indexOf(el) * 0.12}s`);
+      if (el.matches(kaarten)) el.style.setProperty('--vertraging', `${[...el.parentNode.children].indexOf(el) * 0.07}s`);
       io.observe(el);
     }
     // tijdlijn: hoe verder je scrolt, hoe meer stappen; de lijn loopt tot net voor de volgende stap
     const lijnen = [...document.querySelectorAll('.timeline')];
     const tijdlijn = () => {
       for (const ol of lijnen) {
-        const stappen = [...ol.children], r = ol.getBoundingClientRect();
+        const r = ol.getBoundingClientRect();
+        if (r.bottom < -innerHeight || r.top > 2 * innerHeight) continue;  // ver buiten beeld: niets te doen
+        const stappen = [...ol.children];
         const van = innerHeight * 0.85, tot = innerHeight * 0.3;
         const p = Math.min(1, Math.max(0, (van - r.top) / (van - tot)));
         const n = Math.round(p * stappen.length);
+        if (ol.dataset.n === String(n)) continue;  // zelfde stap als vorige keer
+        ol.dataset.n = n;
         stappen.forEach((li, i) => li.classList.toggle('aan', i < n));
         const liggend = getComputedStyle(ol).display === 'grid';
         if (n >= stappen.length) ol.style.clipPath = liggend ? 'inset(-2rem -5% -2rem -5%)' : 'inset(0 -3rem 0 -3rem)';
@@ -34,7 +38,7 @@
     let gepland = false;
     const plan = () => { if (!gepland) { gepland = true; requestAnimationFrame(() => { gepland = false; tijdlijn(); }); } };
     addEventListener('scroll', plan, { passive: true });
-    addEventListener('resize', plan);
+    addEventListener('resize', () => { lijnen.forEach((ol) => delete ol.dataset.n); plan(); });
     tijdlijn();
   });
 

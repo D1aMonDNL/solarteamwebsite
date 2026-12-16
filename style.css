@@ -44,8 +44,7 @@ body {
   position: sticky; top: 0; z-index: 10;
   display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2rem;
   padding: .6rem clamp(1rem, 4vw, 2.5rem);
-  background: rgb(222 240 255 / .85);
-  backdrop-filter: blur(10px);
+  background: rgb(226 242 255 / .97);
   border-bottom: var(--line);
 }
 .brand { display: flex; align-items: center; gap: .6rem; color: inherit; text-decoration: none; font-size: 1.25rem; line-height: 1; }
@@ -265,22 +264,23 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
   section:nth-of-type(even)::before { animation: dobbel 4.5s ease-in-out infinite alternate; }
   section:not(.band-blue, .hero)::after { animation: draai 28s linear infinite; }
   .hero-art::before { animation: schijf 12s ease-in-out infinite; }
+  section::before, section::after, .arc, .hero-art::before, .hero-art img { will-change: transform; }
   @keyframes blob {
-    33% { border-radius: 60% 40% 55% 45% / 45% 58% 42% 55%; transform: translate(1.2rem, -1.4rem) rotate(35deg) scale(1.08); }
-    66% { border-radius: 42% 58% 40% 60% / 60% 42% 58% 40%; transform: translate(-.8rem, 1rem) rotate(-25deg) scale(.94); }
+    33% { transform: translate(1.2rem, -1.4rem) scale(1.18, .88); }
+    66% { transform: translate(-.8rem, 1rem) scale(.9, 1.12); }
   }
   @keyframes dobbel { to { transform: translate(.7rem, -2.2rem) scale(1.3); } }
   @keyframes schijf {
-    33% { border-radius: 54% 46% 51% 49% / 47% 54% 46% 53%; }
-    66% { border-radius: 47% 53% 46% 54% / 53% 47% 55% 45%; }
+    33% { transform: scale(1.04, .97); }
+    66% { transform: scale(.97, 1.03); }
   }
 
   /* verschijnen zodra iets in beeld komt (speels.js zet .reveal en daarna .in) */
   .js-reveal .reveal:not(.in) { opacity: 0; }
-  .js-reveal .reveal.in { animation: omhoog .7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .js-reveal .reveal.in { animation: omhoog .45s cubic-bezier(.2, .7, .2, 1) backwards; }
   .js-reveal :is(h1, h2, h3).reveal.in { animation: scherp .45s ease-out backwards; }
-  .js-reveal :is(.tiles li, .sponsors > *, .team li, .fotos li).reveal.in { animation: wiebel .9s ease backwards; animation-delay: var(--vertraging, 0s); }
-  @keyframes omhoog { from { opacity: 0; translate: 0 1.5rem; } }
+  .js-reveal :is(.tiles li, .sponsors > *, .team li, .fotos li).reveal.in { animation: wiebel .6s ease backwards; animation-delay: var(--vertraging, 0s); }
+  @keyframes omhoog { from { opacity: 0; translate: 0 1rem; } }
   /* de tijdlijn gaat mee met het scrollen, stap voor stap: speels.js bepaalt hoeveel stappen zichtbaar zijn
      en de lijn schuift vloeiend door naar de volgende stap */
   .js-reveal .timeline { transition: clip-path .8s cubic-bezier(.3, .7, .2, 1); }
@@ -294,11 +294,6 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
   }
 
   @supports (animation-timeline: view()) {
-    /* vormen bewegen daarbovenop mee met het scrollen (diepte) */
-    section:nth-of-type(odd)::before { animation: blob 11s ease-in-out infinite, diepte linear both; animation-timeline: auto, view(); }
-    section:nth-of-type(even)::before { animation: dobbel 4.5s ease-in-out infinite alternate, diepte linear both; animation-timeline: auto, view(); }
-    section:not(.band-blue, .hero)::after { animation: draai 28s linear infinite, diepte linear both; animation-timeline: auto, view(); }
-    @keyframes diepte { from { translate: 0 5rem; } to { translate: 0 -5rem; } }
     /* het beeld bij de kop stijgt op en schuift weg als je naar beneden scrolt */
     .hero-art { animation: opstijgen linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
     @keyframes opstijgen { to { translate: 4rem -6rem; rotate: -8deg; opacity: .2; } }
