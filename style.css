@@ -249,20 +249,29 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
 /* beweging; alles uit bij 'minder beweging' (dan zet speels.js ook niets aan) */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .arc { animation: draai 40s linear infinite; }
-  .arc + .arc { animation-duration: 70s; animation-direction: reverse; }
-  .band-blue::after { animation: draai 90s linear infinite; }
+  .arc { animation: draai 24s linear infinite; }
+  .arc + .arc { animation-duration: 40s; animation-direction: reverse; }
+  .band-blue::after { animation: draai 50s linear infinite; }
   @keyframes draai { to { rotate: 360deg; } }
   .hero-art img, .portretten .mb { animation: dobber 6s ease-in-out infinite; }
   .portretten .mb { animation-delay: -2s; }
   .portretten > img:nth-of-type(2) { animation-delay: -4s; }
   @keyframes dobber { 50% { translate: 0 -.6rem; rotate: -1.5deg; } }
 
-  /* vormen zweven langzaam */
-  section::before, section:not(.band-blue, .hero)::after { animation: zweef 9s ease-in-out infinite alternate; }
-  section:nth-of-type(even)::before { animation-duration: 6s; }
-  section:not(.band-blue, .hero)::after { animation-duration: 14s; animation-direction: alternate-reverse; }
-  @keyframes zweef { to { transform: translateY(-1.5rem) rotate(25deg); } }
+  /* vormen langs de randen: ringen vervormen en zweven, rondjes dobberen, bogen draaien; de roze schijf vervormt zacht */
+  section:nth-of-type(odd)::before { animation: blob 11s ease-in-out infinite; }
+  section:nth-of-type(even)::before { animation: dobbel 4.5s ease-in-out infinite alternate; }
+  section:not(.band-blue, .hero)::after { animation: draai 28s linear infinite; }
+  .hero-art::before { animation: schijf 12s ease-in-out infinite; }
+  @keyframes blob {
+    33% { border-radius: 60% 40% 55% 45% / 45% 58% 42% 55%; transform: translate(1.2rem, -1.4rem) rotate(35deg) scale(1.08); }
+    66% { border-radius: 42% 58% 40% 60% / 60% 42% 58% 40%; transform: translate(-.8rem, 1rem) rotate(-25deg) scale(.94); }
+  }
+  @keyframes dobbel { to { transform: translate(.7rem, -2.2rem) scale(1.3); } }
+  @keyframes schijf {
+    33% { border-radius: 54% 46% 51% 49% / 47% 54% 46% 53%; }
+    66% { border-radius: 47% 53% 46% 54% / 53% 47% 55% 45%; }
+  }
 
   /* verschijnen zodra iets in beeld komt (speels.js zet .reveal en daarna .in) */
   .js-reveal .reveal:not(.in) { opacity: 0; }
@@ -283,12 +292,10 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
   }
 
   @supports (animation-timeline: view()) {
-    /* vormen bewegen mee met het scrollen (diepte), bovenop het zweven */
-    section::before, section:not(.band-blue, .hero)::after {
-      animation: zweef 9s ease-in-out infinite alternate, diepte linear both;
-      animation-timeline: auto, view();
-    }
-    section:not(.band-blue, .hero)::after { animation-duration: 14s, auto; animation-direction: alternate-reverse, normal; }
+    /* vormen bewegen daarbovenop mee met het scrollen (diepte) */
+    section:nth-of-type(odd)::before { animation: blob 11s ease-in-out infinite, diepte linear both; animation-timeline: auto, view(); }
+    section:nth-of-type(even)::before { animation: dobbel 4.5s ease-in-out infinite alternate, diepte linear both; animation-timeline: auto, view(); }
+    section:not(.band-blue, .hero)::after { animation: draai 28s linear infinite, diepte linear both; animation-timeline: auto, view(); }
     @keyframes diepte { from { translate: 0 5rem; } to { translate: 0 -5rem; } }
     /* het beeld bij de kop stijgt op en schuift weg als je naar beneden scrolt */
     .hero-art { animation: opstijgen linear both; animation-timeline: scroll(root); animation-range: 0 70vh; }
