@@ -172,7 +172,7 @@ var { font-family: Georgia, "Times New Roman", serif; }
 section > h3 { margin-top: 2.5rem; }
 
 .progress { height: 1rem; margin: 1rem 0; background: var(--surface); border-radius: 999px; box-shadow: inset 0 1px 3px rgb(0 60 110 / .15); overflow: hidden; max-width: 42rem; }
-.progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sky), var(--blue)); border-radius: 999px; }
+.progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffdde0, var(--pink) 45%, #f27f92); border-radius: 999px; }
 
 .feed { list-style: none; padding: 0; margin: 1.5rem 0; }
 .feed li { padding: 1.5rem 0; border-bottom: var(--line); }
