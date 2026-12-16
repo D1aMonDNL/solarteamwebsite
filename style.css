@@ -223,9 +223,9 @@ section > h3 { margin-top: 2.5rem; }
 .sponsors .sponsor-cta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .25rem; text-align: center; color: var(--muted); text-decoration: none; background: linear-gradient(135deg, #ffd9dc, var(--pink)); }
 .sponsor-cta strong { color: var(--ink); font-size: 1.15rem; }
 
-footer { padding: 2.5rem 1rem; background: linear-gradient(#fcc7cb, #f8b8bf); text-align: center; }
+footer { padding: 2.5rem 1rem; background: linear-gradient(#f7fbff, #e6f3ff); border-top: var(--line); text-align: center; }
 footer p { margin: 0 auto; font-size: .95rem; color: var(--muted); max-width: none; }
-footer a { color: var(--ink); text-decoration-color: var(--blue); text-underline-offset: 3px; }
+footer a { color: var(--ink); text-decoration-color: var(--pink); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
 /* zwevende vormen langs de randen van elke sectie: een roze ring, een rondje en een gestippelde boog.
    Ze staan ten opzichte van het scherm (50% - 50vw), zodat ze in smalle en brede secties op dezelfde plek zitten. */
