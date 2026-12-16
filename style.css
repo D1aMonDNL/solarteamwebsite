@@ -270,14 +270,11 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
   .js-reveal :is(h1, h2, h3).reveal.in { animation: scherp .45s ease-out backwards; }
   .js-reveal :is(.tiles li, .sponsors > *, .team li, .fotos li).reveal.in { animation: wiebel .9s ease backwards; animation-delay: var(--vertraging, 0s); }
   @keyframes omhoog { from { opacity: 0; translate: 0 1.5rem; } }
-  /* de tijdlijn tekent zich in één vloeiende beweging van links naar rechts (telefoon: van boven naar beneden),
-     terwijl de stappen één voor één opkomen (speels.js zet --vertraging per stap) */
-  .js-reveal .timeline.reveal.in { animation: teken 1.8s cubic-bezier(.3, .7, .2, 1) backwards; }
-  .js-reveal .timeline.in li { animation: stap .6s cubic-bezier(.3, .7, .2, 1) backwards; animation-delay: var(--vertraging, 0s); }
-  @keyframes teken { from { clip-path: inset(-2rem 100% -2rem 0); } to { clip-path: inset(-2rem -5% -2rem -5%); } }
-  @keyframes stap { from { opacity: 0; translate: 0 .6rem; } }
-  @media (max-width: 51.99rem) { .js-reveal .timeline.reveal.in { animation-name: teken-omlaag; } }
-  @keyframes teken-omlaag { from { clip-path: inset(0 -3rem 100% -3rem); } to { clip-path: inset(0 -3rem 0 -3rem); } }
+  /* de tijdlijn gaat mee met het scrollen, stap voor stap: speels.js bepaalt hoeveel stappen zichtbaar zijn
+     en de lijn schuift vloeiend door naar de volgende stap */
+  .js-reveal .timeline { transition: clip-path .8s cubic-bezier(.3, .7, .2, 1); }
+  .js-reveal .timeline li { opacity: 0; translate: 0 .6rem; transition: opacity .5s ease, translate .5s ease; }
+  .js-reveal .timeline li.aan { opacity: 1; translate: 0 0; }
   @keyframes scherp { from { opacity: 0; filter: blur(12px); translate: 0 .4rem; } }
   @keyframes wiebel {
     0% { opacity: 0; translate: 0 2rem; rotate: -3deg; }
