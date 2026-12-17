@@ -131,7 +131,11 @@ section > * { position: relative; z-index: 1; }
 .meer summary span + span, .meer[open] summary span:first-child { display: none; }
 .meer[open] summary span + span { display: inline; }
 .meer p { margin: .75rem 0 0; }
-.tiles:has(.meer[open]) { align-items: start; }  /* de andere tegels rekken niet mee */
+/* net als bij het team: de geopende tegel wordt een paneel over de hele breedte, de andere tegels verdwijnen tot je "Lees minder" kiest */
+.tiles:has(.meer[open]) li:not(:has(.meer[open])) { display: none; }
+.tiles li:has(.meer[open]) { grid-column: 1 / -1; margin-top: 0; }
+.tiles li:has(.meer[open]) strong { font-size: 1.6rem; }
+.tiles .meer[open] p { font-size: 1.1rem; line-height: 1.7; }
 .tiles li:has(.meer[open]), .tiles li:has(.meer[open]):hover { --til: 0px; box-shadow: var(--shadow); }  /* geopende tegel staat stil */
 /* genummerde stappen: groot nummer boven het kopje */
 ol.tiles { counter-reset: stap; }
