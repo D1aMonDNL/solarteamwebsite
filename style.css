@@ -121,22 +121,20 @@ section > * { position: relative; z-index: 1; }
 .tiles { list-style: none; padding: 0; margin-top: 2rem; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .tiles li { padding: 1.5rem; background: linear-gradient(#fff, #f6fbff); border-radius: var(--radius); box-shadow: var(--shadow); color: var(--muted); }
 .tiles strong { display: block; margin-bottom: .5rem; font: 700 1.35rem/1.15 "Berlin Sans FB Demi", "Fredoka", sans-serif; color: var(--ink); }
-/* "Lees meer" in een tegel: klapt de langere tekst uit (geen script nodig) */
-.meer { margin-top: .75rem; }
-.meer summary { display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; list-style: none; font-weight: 600; color: var(--ink); }
-.meer summary span { text-decoration: underline 2px var(--sky); text-underline-offset: 4px; }
-.meer summary::-webkit-details-marker { display: none; }
-.meer summary::after { content: "↓"; transition: rotate .25s ease; }
-.meer[open] summary::after { rotate: 180deg; }
-.meer summary span + span, .meer[open] summary span:first-child { display: none; }
-.meer[open] summary span + span { display: inline; }
-.meer p { margin: .75rem 0 0; }
-/* net als bij het team: de geopende tegel wordt een paneel over de hele breedte, de andere tegels verdwijnen tot je "Lees minder" kiest */
-.tiles:has(.meer[open]) li:not(:has(.meer[open])) { display: none; }
-.tiles li:has(.meer[open]) { grid-column: 1 / -1; margin-top: 0; }
-.tiles li:has(.meer[open]) strong { font-size: 1.6rem; }
-.tiles .meer[open] p { font-size: 1.1rem; line-height: 1.7; }
-.tiles li:has(.meer[open]), .tiles li:has(.meer[open]):hover { --til: 0px; box-shadow: var(--shadow); }  /* geopende tegel staat stil */
+/* "Lees meer" in een tegel werkt net als bij het team (via #anker): de tegel wordt een paneel over de hele breedte
+   met de korte en de lange tekst samen, de andere tegels verdwijnen tot je "Terug" kiest */
+.tiles p { margin: 0; color: inherit; }
+.tiles li { scroll-margin-top: 5rem; }
+.tiles .more, .tiles .back { display: inline-block; margin-top: .75rem; font-weight: 600; color: var(--ink); text-decoration: underline 2px var(--sky); text-underline-offset: 4px; }
+.tiles .lang, .tiles .back { display: none; }
+.tiles:has(li:target) li:not(:target) { display: none; }
+.tiles li:target { grid-column: 1 / -1; }
+.tiles li:target .lang { display: inline; }
+.tiles li:target .more { display: none; }
+.tiles li:target .back { display: inline-block; }
+.tiles li:target strong { font-size: 1.6rem; }
+.tiles li:target p { font-size: 1.1rem; line-height: 1.7; }
+.tiles li:target, .tiles li:target:hover { --til: 0px; box-shadow: var(--shadow); }  /* geopende tegel staat stil */
 /* genummerde stappen: groot nummer boven het kopje */
 ol.tiles { counter-reset: stap; }
 ol.tiles li::before { counter-increment: stap; content: counter(stap); display: block; margin-bottom: .35rem; font: 700 2.8rem/1 "Berlin Sans FB Demi", "Fredoka", sans-serif; color: var(--blue); }
@@ -298,7 +296,8 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
   .js-reveal :is(h1, h2, h3).reveal.in { animation: scherp .45s ease-out backwards; }
   .js-reveal :is(.tiles li, .sponsors > *, .team li, .fotos li).reveal.in { animation: wiebel .6s ease backwards; animation-delay: var(--vertraging, 0s); }
   @keyframes omhoog { from { opacity: 0; translate: 0 1rem; } }
-  .meer[open] p { animation: omhoog .35s ease; }
+  .tiles li:target .lang { animation: vervaag .4s ease; }
+  @keyframes vervaag { from { opacity: 0; } }
   /* de tijdlijn gaat mee met het scrollen, stap voor stap: speels.js bepaalt hoeveel stappen zichtbaar zijn
      en de lijn schuift vloeiend door naar de volgende stap */
   .js-reveal .timeline { transition: clip-path .8s cubic-bezier(.3, .7, .2, 1); }

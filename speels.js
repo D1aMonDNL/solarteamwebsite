@@ -48,7 +48,7 @@
   document.addEventListener('pointermove', (e) => {
     // een geopend teamlid (persoonlijke tekst) kantelt niet: rustig lezen
     const kaart = e.target.closest?.(kaarten);
-    const k = kaart && !kaart.matches(':target') && !kaart.querySelector('details[open]') ? kaart : null;
+    const k = kaart && !kaart.matches(':target') ? kaart : null;
     if (k !== huidig) loslaten();
     if (!k) return;
     huidig = k;
