@@ -47,7 +47,8 @@
   const loslaten = () => { if (huidig) { huidig.style.removeProperty('--rx'); huidig.style.removeProperty('--ry'); huidig = null; } };
   document.addEventListener('pointermove', (e) => {
     // een geopend teamlid (persoonlijke tekst) kantelt niet: rustig lezen
-    const k = e.target.closest?.(kaarten)?.matches(':target') ? null : e.target.closest?.(kaarten);
+    const kaart = e.target.closest?.(kaarten);
+    const k = kaart && !kaart.matches(':target') && !kaart.querySelector('details[open]') ? kaart : null;
     if (k !== huidig) loslaten();
     if (!k) return;
     huidig = k;
