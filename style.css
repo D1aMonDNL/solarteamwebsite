@@ -246,6 +246,7 @@ section:not(.band-blue, .hero)::after { width: 18rem; aspect-ratio: 1; right: ca
   transition: transform .25s ease, box-shadow .25s ease, rotate .3s ease;
 }
 :is(.tiles li, .sponsors > *, .team li, .band-blue .feed li, .fotos li):hover { --til: -4px; box-shadow: var(--shadow-up); }
+.team li:target, .team li:target:hover { --til: 0px; box-shadow: var(--shadow); }  /* geopend teamlid staat stil */
 
 /* beweging; alles uit bij 'minder beweging' (dan zet speels.js ook niets aan) */
 @media (prefers-reduced-motion: no-preference) {

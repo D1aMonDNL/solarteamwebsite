@@ -46,7 +46,8 @@
   let huidig = null;
   const loslaten = () => { if (huidig) { huidig.style.removeProperty('--rx'); huidig.style.removeProperty('--ry'); huidig = null; } };
   document.addEventListener('pointermove', (e) => {
-    const k = e.target.closest?.(kaarten);
+    // een geopend teamlid (persoonlijke tekst) kantelt niet: rustig lezen
+    const k = e.target.closest?.(kaarten)?.matches(':target') ? null : e.target.closest?.(kaarten);
     if (k !== huidig) loslaten();
     if (!k) return;
     huidig = k;
